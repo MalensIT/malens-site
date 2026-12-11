@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Inbox | Malens Diagnostic and Healthcare Services Limited</title>
+  <link rel="icon" href="/images/logo.png">
+  <link rel="stylesheet" href="/css/admin.css?v=1">
+  <script src="/js/admin.js?v=2" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="brand" href="/">
+      <img src="/images/logo.png" alt="">
+      <span>Malens <small>Private admin inbox</small></span>
+    </a>
+    <a class="back-link" href="/">Back to website</a>
+  </header>
+
+  <main class="admin-main">
+    <section class="panel login-panel" id="login-panel">
+      <p class="eyebrow">Admin access</p>
+      <h1>Contact enquiries</h1>
+      <p>Sign in to view enquiries submitted through the website.</p>
+      <form id="login-form">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="status" id="login-status" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="inbox" id="inbox-panel" hidden>
+      <div class="inbox-heading">
+        <div>
+          <p class="eyebrow">Private admin inbox</p>
+          <h1>Contact enquiries</h1>
+        </div>
+        <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+      </div>
+
+      <form class="search-form" id="search-form">
+        <label class="visually-hidden" for="search-term">Search enquiries</label>
+        <input id="search-term" type="search" maxlength="100" placeholder="Search name, email, service or message">
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="status" id="inbox-status" role="status" aria-live="polite"></p>
+      <div class="enquiry-list" id="enquiry-list"></div>
+      <nav class="pagination" aria-label="Enquiry pages">
+        <button class="secondary-button" id="previous-page" type="button">Previous</button>
+        <span id="page-summary"></span>
+        <button class="secondary-button" id="next-page" type="button">Next</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
