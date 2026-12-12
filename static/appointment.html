@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request an Appointment | Malens Diagnostic and Healthcare Services Limited</title>
+  <meta name="description" content="Request an appointment with Malens Diagnostic and Healthcare Services. Our team will contact you to arrange a branch and time.">
+  <link rel="icon" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="page-head">
+    <div class="container page-hero-grid">
+      <div>
+        <span class="eyebrow">Appointments</span>
+        <h1>Request an appointment.</h1>
+        <p class="lead">Tell us which service you need and how to reach you. Our team will contact you to arrange a branch and convenient time.</p>
+      </div>
+      <div class="page-hero-visual">
+        <img src="/images/hero.png" alt="Malens healthcare professional in a diagnostic laboratory">
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container contact-layout">
+      <div class="contact-form-card">
+        <span class="eyebrow">Appointment request</span>
+        <h2>How can we contact you?</h2>
+        <p class="contact-intro">This is a request, not a confirmed appointment. Our team will follow up to arrange your branch and appointment time.</p>
+        <form id="appointment-form">
+          <div class="contact-trap" aria-hidden="true">
+            <label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="contact-form-grid">
+            <label>
+              Your name
+              <input name="name" type="text" autocomplete="name" maxlength="100" required>
+            </label>
+            <label>
+              Phone number
+              <input name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+            </label>
+            <label class="contact-wide">
+              Email address
+              <input name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label class="contact-wide">
+              Service or test
+              <input id="appointment-service" name="service" type="text" maxlength="90" placeholder="What would you like an appointment for?" required>
+            </label>
+          </div>
+          <button class="btn btn-red" type="submit">Send appointment request</button>
+          <p class="contact-form-note">Please don’t include symptoms, diagnoses, test results, or other sensitive medical information.</p>
+          <p class="contact-status" id="appointment-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="contact-info-card">
+        <span class="eyebrow">Need help now?</span>
+        <h2>Talk to our team.</h2>
+        <div class="contact-detail">
+          <span>Call our team</span>
+          <a href="tel:+2348150802089">+234 815 080 2089</a>
+          <a href="tel:+2349167673101">+234 916 767 3101</a>
+        </div>
+        <div class="contact-detail">
+          <span>Email</span>
+          <a href="mailto:malensdiagnosticsolutions16@gmail.com">malensdiagnosticsolutions16@gmail.com</a>
+        </div>
+        <a class="btn btn-light" href="/locations.html">View all locations</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/js/main.js?v=9"></script>
+<script src="/js/appointment.js?v=1"></script>
+</body>
+</html>

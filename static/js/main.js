@@ -1,7 +1,7 @@
 const NAV = [
   ["Home", "/"], ["About", "/about.html"], ["Packages", "/packages.html"],
   ["Locations", "/locations.html"], ["Health tips", "/health-tips.html"],
-  ["Contact", "/contact.html"],
+  ["Appointments", "/appointment.html"], ["Contact", "/contact.html"],
 ];
 
 function renderHeader() {
@@ -287,7 +287,7 @@ function renderChat() {
       return { text: `${catalogueSummary} Ask me about a specific exam, or browse the full list. Availability varies by centre.`, links: [{ label: "Browse services", href: "/services.html#service-catalog" }, { label: "Understand tests and scans", href: "/health-tips.html" }] };
     }
     if (hasAny(query, ["book", "booking", "appointment", "collect", "collection"])) {
-      return { text: "To book a test or ask about home sample collection, send our team an enquiry. They can confirm availability and preparation.", links: [{ label: "Make an enquiry", href: "/contact.html" }] };
+      return { text: "Request an appointment and our team will contact you to arrange a branch and time. Appointments are not confirmed until our team follows up.", links: [{ label: "Request an appointment", href: "/appointment.html" }, { label: "Ask about home sample collection", href: "/contact.html" }] };
     }
     if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(query)) {
       return { text: "Hello! I can help with Malens tests, scans, packages, branches and contact details. What would you like to know?" };

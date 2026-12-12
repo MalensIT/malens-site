@@ -48,8 +48,8 @@ if (p.price == null) price.classList.add("ask");
     const label = p.audience === "all" ? p.name : p.name + " (" + cap(p.audience) + ")";
     const book = document.createElement("a");
     book.className = "btn btn-red";
-    book.href = "/contact.html?package=" + encodeURIComponent(label);
-    book.textContent = "Book this package";
+    book.href = "/appointment.html?service=" + encodeURIComponent(label);
+    book.textContent = "Request this package";
     el.append(h, price, count, det, book);
     return el;
   }

@@ -1,0 +1,55 @@
+const form = document.getElementById("appointment-form");
+const serviceInput = document.getElementById("appointment-service");
+const statusMessage = document.getElementById("appointment-status");
+
+if (form) {
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+  if (requestedService && serviceInput) serviceInput.value = requestedService.slice(0, 90);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !statusMessage) return;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (!(submitButton instanceof HTMLButtonElement)) return;
+
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    payload.message = "Appointment request. Please contact me to arrange a branch and time.";
+
+    submitButton.disabled = true;
+    statusMessage.textContent = "Sending your appointment request...";
+    statusMessage.classList.remove("error");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The server returned an invalid response. Please call or email our team.");
+      }
+      if (!response.ok) {
+        throw new Error(
+          result && typeof result.detail === "string"
+            ? result.detail
+            : "Please check your details and try again."
+        );
+      }
+
+      form.reset();
+      statusMessage.textContent = "Your request has been received. Our team will contact you to arrange a branch and time. Your appointment is not confirmed until our team follows up.";
+    } catch (error) {
+      statusMessage.textContent = error instanceof Error
+        ? error.message
+        : "We couldn't send your request. Please call or email our team.";
+      statusMessage.classList.add("error");
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}

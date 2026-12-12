@@ -107,7 +107,7 @@ async function loadEnquiries() {
   loginPanel.hidden = true;
   inboxPanel.hidden = false;
   inboxStatus.textContent = total === 0
-    ? (search ? "No enquiries match your search." : "No saved enquiries yet.")
+    ? (search ? "No requests match your search." : "No saved enquiries or appointment requests yet.")
     : "";
   pageSummary.textContent = `Showing ${total === 0 ? 0 : offset + 1}-${offset + result.items.length} of ${total}`;
   previousButton.disabled = offset === 0;
