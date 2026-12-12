@@ -42,8 +42,18 @@ if (form) {
         );
       }
 
+      const reference = result && typeof result.reference === "string"
+        ? result.reference
+        : "";
+      if (!/^AP-[A-F0-9]{16}$/.test(reference)) {
+        form.reset();
+        statusMessage.textContent = "Your request was received, but a valid reference number was not returned. Please contact Malens before submitting again.";
+        statusMessage.classList.add("error");
+        return;
+      }
+
       form.reset();
-      statusMessage.textContent = "Your request has been received. Our team will contact you to arrange a branch and time. Your appointment is not confirmed until our team follows up.";
+      statusMessage.textContent = `Your appointment request has been received. Reference: ${reference}. Keep this number if you contact us. Our team will contact you to arrange a branch and time. Your appointment is not confirmed until our team follows up.`;
     } catch (error) {
       statusMessage.textContent = error instanceof Error
         ? error.message

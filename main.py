@@ -105,7 +105,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             message TEXT NOT NULL,
             created_at TEXT NOT NULL,
             submission_type TEXT NOT NULL DEFAULT 'enquiry',
-            alert_seen INTEGER NOT NULL DEFAULT 1
+            alert_seen INTEGER NOT NULL DEFAULT 1,
+            public_reference TEXT
         )
         """
         if USE_POSTGRES
@@ -120,7 +121,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             message TEXT NOT NULL,
             created_at TEXT NOT NULL,
             submission_type TEXT NOT NULL DEFAULT 'enquiry',
-            alert_seen INTEGER NOT NULL DEFAULT 1
+            alert_seen INTEGER NOT NULL DEFAULT 1,
+            public_reference TEXT
         )
         """
     )
@@ -140,6 +142,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
                     ADD COLUMN IF NOT EXISTS alert_seen INTEGER NOT NULL DEFAULT 1
                     """
                 )
+                connection.execute(
+                    """
+                    ALTER TABLE contact_submissions
+                    ADD COLUMN IF NOT EXISTS public_reference TEXT
+                    """
+                )
             else:
                 columns = {
                     row["name"]
@@ -153,10 +161,20 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
                     connection.execute(
                         "ALTER TABLE contact_submissions ADD COLUMN alert_seen INTEGER NOT NULL DEFAULT 1"
                     )
+                if "public_reference" not in columns:
+                    connection.execute(
+                        "ALTER TABLE contact_submissions ADD COLUMN public_reference TEXT"
+                    )
             connection.execute(
                 """
                 CREATE INDEX IF NOT EXISTS idx_contact_appointment_alerts
                 ON contact_submissions (submission_type, alert_seen)
+                """
+            )
+            connection.execute(
+                """
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_contact_public_reference
+                ON contact_submissions (public_reference)
                 """
             )
     yield
@@ -174,19 +192,23 @@ def open_database_connection() -> sqlite3.Connection | psycopg.Connection[dict[s
     return connection
 
 
-def store_submission(submission: ContactSubmission) -> int:
+def store_submission(submission: ContactSubmission) -> str | None:
     from datetime import datetime, timezone
 
-    placeholders = ", ".join([DB_PLACEHOLDER] * 9)
+    placeholders = ", ".join([DB_PLACEHOLDER] * 10)
     alert_seen = int(submission.submission_type != "appointment")
+    public_reference = (
+        f"AP-{secrets.token_hex(8).upper()}"
+        if submission.submission_type == "appointment"
+        else None
+    )
     with closing(open_database_connection()) as connection:
         with connection:
-            cursor = connection.execute(
+            connection.execute(
                 f"""
                 INSERT INTO contact_submissions
-                    (name, email, phone, area, service, message, created_at, submission_type, alert_seen)
+                    (name, email, phone, area, service, message, created_at, submission_type, alert_seen, public_reference)
                 VALUES ({placeholders})
-                RETURNING id
                 """,
                 (
                     submission.name,
@@ -198,10 +220,10 @@ def store_submission(submission: ContactSubmission) -> int:
                     datetime.now(timezone.utc).isoformat(),
                     submission.submission_type,
                     alert_seen,
+                    public_reference,
                 ),
             )
-            row = cursor.fetchone()
-            return int(row["id"])
+    return public_reference
 
 
 def has_admin_session(request: Request) -> bool:
@@ -234,7 +256,9 @@ def submit_contact(submission: ContactSubmission) -> dict[str, str]:
     if submission.website:
         raise HTTPException(status_code=400, detail="Submission rejected.")
 
-    store_submission(submission)
+    public_reference = store_submission(submission)
+    if public_reference:
+        return {"status": "received", "reference": public_reference}
     return {"status": "received"}
 
 
@@ -305,7 +329,7 @@ def list_enquiries(
     search_parameters: list[str] = []
     if search:
         like_operator = "ILIKE" if USE_POSTGRES else "LIKE"
-        search_columns = ("name", "email", "phone", "area", "service", "message")
+        search_columns = ("name", "email", "phone", "area", "service", "message", "public_reference")
         where_clause = "WHERE " + " OR ".join(
             f"{column} {like_operator} {DB_PLACEHOLDER}" for column in search_columns
         )
@@ -321,7 +345,7 @@ def list_enquiries(
             total = count_row["total"]
             rows = connection.execute(
                 f"""
-                SELECT id, name, email, phone, area, service, message, created_at, submission_type
+                SELECT id, name, email, phone, area, service, message, created_at, submission_type, public_reference
                 FROM contact_submissions
                 {where_clause}
                 ORDER BY created_at DESC, id DESC

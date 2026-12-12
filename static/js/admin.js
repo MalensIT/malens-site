@@ -83,6 +83,9 @@ function renderEnquiries(items) {
     addDetail(details, "Phone", item.phone);
     addDetail(details, "Preferred area", item.area);
     addDetail(details, "Test or package", item.service);
+    if (item.submission_type === "appointment" && item.public_reference) {
+      addDetail(details, "Request reference", item.public_reference);
+    }
 
     const messageLabel = document.createElement("p");
     messageLabel.className = "eyebrow";
