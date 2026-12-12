@@ -12,7 +12,8 @@ function renderHeader() {
     `<li><a href="${href}" class="${href === path ? "active" : ""}">${name}</a></li>`).join("");
   el.innerHTML = `
   <header class="site-header"><div class="container nav">
-    <a class="brand" href="/"><img src="/images/logo.png" alt="Malens logo">
+    <a class="brand" href="/" aria-label="Open the Malens Diagnostics welcome message">
+      <img src="/images/logo.png" alt="Malens logo">
       <span class="brand-name">MALENS DIAGNOSTIC<small>AND HEALTHCARE SERVICES LIMITED</small></span></a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <ul class="nav-links">${links}<li><a class="btn btn-red" href="/services.html" style="color:#fff">Our services</a></li></ul>
@@ -21,6 +22,37 @@ function renderHeader() {
   btn.addEventListener("click", () => {
     const open = list.classList.toggle("open");
     btn.setAttribute("aria-expanded", open);
+  });
+}
+
+function renderWelcomeDialog() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "welcome-dialog";
+  dialog.setAttribute("aria-labelledby", "welcome-title");
+  dialog.innerHTML = `
+    <div class="welcome-dialog-content">
+      <img src="/images/frontdesk-officer.png" alt="Malens team member welcoming visitors">
+      <div class="welcome-dialog-copy">
+        <button class="welcome-dialog-close" type="button" aria-label="Close welcome message">&times;</button>
+        <span class="eyebrow">A warm welcome</span>
+        <h2 id="welcome-title">Welcome to Malens Diagnostics!</h2>
+        <p>We’re glad you’re here. Our team is ready to help with tests, packages and appointments.</p>
+      </div>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const brand = document.querySelector(".site-header .brand");
+  const closeButton = dialog.querySelector(".welcome-dialog-close");
+  if (!brand || !closeButton) return;
+
+  brand.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+  });
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
 }
 
@@ -358,4 +390,4 @@ function renderChat() {
   });
 }
 
-renderHeader(); renderFooter(); renderSocialLinks(); renderChat();
+renderHeader(); renderWelcomeDialog(); renderFooter(); renderSocialLinks(); renderChat();
