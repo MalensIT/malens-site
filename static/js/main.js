@@ -81,6 +81,8 @@ function renderChat() {
       <button type="button" data-chat-prompt="What tests and scans do you offer?">Tests and scans</button>
       <button type="button" data-chat-prompt="Where are your branches?">Locations</button>
       <button type="button" data-chat-prompt="Tell me about your packages">Packages</button>
+      <button type="button" data-chat-prompt="How do I request an appointment?">Appointments</button>
+      <button type="button" data-chat-prompt="How can I check if my result is ready?">Results help</button>
       <button type="button" data-chat-prompt="How can I contact Malens?">Contact</button>
     </div>
     <form class="chat-form" id="chat-form">
@@ -268,8 +270,15 @@ function renderChat() {
     if (hasAny(query, ["chest pain", "trouble breathing", "cannot breathe", "can t breathe", "cant breathe", "severe bleeding", "unconscious", "seizure"])) {
       return { text: "I can't assess emergencies in chat. Please seek urgent medical care now or call your local emergency number." };
     }
+    if (hasAny(query, ["result", "results", "report", "reports"]) &&
+        hasAny(query, ["ready", "receive", "collect", "get", "access", "download", "status", "copy", "send", "when", "where"])) {
+      return { text: "To check whether a result is ready or request a copy, please contact Malens directly. This chat cannot access, send or explain personal results. Please don't paste or upload a report or private medical details here.", links: [{ label: "Contact Malens", href: "/contact.html" }, { label: "Call 0815 080 2089", href: "tel:+2348150802089" }] };
+    }
     if (hasAny(query, ["diagnose", "diagnosis", "treatment", "medicine", "medication", "prescription", "drug", "dosage", "symptom", "result", "interpret", "is this normal"])) {
       return { text: "I can't diagnose, interpret personal results or recommend treatment. Please discuss this with a qualified clinician. I can explain what a test is generally used for, but not what your result means.", links: [{ label: "Contact Malens", href: "/contact.html" }, { label: "Read the test guide", href: "/health-tips.html" }] };
+    }
+    if (hasAny(query, ["book", "schedule", "request an appointment"])) {
+      return { text: "You can send an appointment request and our team will contact you to arrange a branch and time. The chat does not book or confirm appointments.", links: [{ label: "Request an appointment", href: "/appointment.html" }, { label: "Contact Malens", href: "/contact.html" }] };
     }
     if (hasAny(query, ["package", "packages", "wellness"]) ||
         (hasAny(query, ["price", "cost"]) && hasAny(query, ["screening", "cardiac", "diabetes"]))) return packageAnswer(query);
@@ -309,7 +318,7 @@ function renderChat() {
         : "The catalogue includes laboratory tests, ultrasound, X-ray, CT, MRI, Doppler, cardiology, histology, microbiology and endoscopy.";
       return { text: `${catalogueSummary} Ask me about a specific exam, or browse the full list. Availability varies by centre.`, links: [{ label: "Browse services", href: "/services.html#service-catalog" }, { label: "Understand tests and scans", href: "/health-tips.html" }] };
     }
-    if (hasAny(query, ["book", "booking", "appointment", "collect", "collection"])) {
+    if (hasAny(query, ["appointment", "collect", "collection"])) {
       return { text: "Request an appointment and our team will contact you to arrange a branch and time. Appointments are not confirmed until our team follows up.", links: [{ label: "Request an appointment", href: "/appointment.html" }, { label: "Ask about home sample collection", href: "/contact.html" }] };
     }
     if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(query)) {
