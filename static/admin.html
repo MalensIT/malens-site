@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Admin Inbox | Malens Diagnostic and Healthcare Services Limited</title>
   <link rel="icon" href="/images/logo.png">
-  <link rel="stylesheet" href="/css/admin.css?v=1">
-  <script src="/js/admin.js?v=3" defer></script>
+  <link rel="stylesheet" href="/css/admin.css?v=2">
+  <script src="/js/admin.js?v=4" defer></script>
 </head>
 <body>
   <header class="admin-header">
@@ -39,6 +39,12 @@
         </div>
         <button class="secondary-button" id="logout-button" type="button">Sign out</button>
       </div>
+
+      <div class="appointment-alert" id="appointment-alert" hidden>
+        <p><span class="appointment-alert-count" id="appointment-alert-count"></span><span id="appointment-alert-label"></span></p>
+        <button class="secondary-button" id="mark-appointments-seen" type="button">Mark as reviewed</button>
+      </div>
+      <p class="status" id="appointment-alert-status" role="status" aria-live="polite"></p>
 
       <form class="search-form" id="search-form">
         <label class="visually-hidden" for="search-term">Search enquiries</label>

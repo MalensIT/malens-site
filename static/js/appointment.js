@@ -16,6 +16,7 @@ if (form) {
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
     payload.message = "Appointment request. Please contact me to arrange a branch and time.";
+    payload.submission_type = "appointment";
 
     submitButton.disabled = true;
     statusMessage.textContent = "Sending your appointment request...";

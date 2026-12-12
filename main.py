@@ -7,7 +7,7 @@ import time
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from threading import Lock
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, Literal
 
 import psycopg
 from dotenv import load_dotenv
@@ -51,6 +51,7 @@ class ContactSubmission(BaseModel):
     service: str = Field(default="", max_length=120)
     message: str = Field(min_length=5, max_length=1500)
     website: str = Field(default="", max_length=120)
+    submission_type: Literal["enquiry", "appointment"] = "enquiry"
 
     @field_validator("name", "email", "phone", "area", "service", "message", "website")
     @classmethod
@@ -102,7 +103,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             area TEXT NOT NULL,
             service TEXT NOT NULL,
             message TEXT NOT NULL,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            submission_type TEXT NOT NULL DEFAULT 'enquiry',
+            alert_seen INTEGER NOT NULL DEFAULT 1
         )
         """
         if USE_POSTGRES
@@ -115,13 +118,47 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
             area TEXT NOT NULL,
             service TEXT NOT NULL,
             message TEXT NOT NULL,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            submission_type TEXT NOT NULL DEFAULT 'enquiry',
+            alert_seen INTEGER NOT NULL DEFAULT 1
         )
         """
     )
     with closing(open_database_connection()) as connection:
         with connection:
             connection.execute(schema)
+            if USE_POSTGRES:
+                connection.execute(
+                    """
+                    ALTER TABLE contact_submissions
+                    ADD COLUMN IF NOT EXISTS submission_type TEXT NOT NULL DEFAULT 'enquiry'
+                    """
+                )
+                connection.execute(
+                    """
+                    ALTER TABLE contact_submissions
+                    ADD COLUMN IF NOT EXISTS alert_seen INTEGER NOT NULL DEFAULT 1
+                    """
+                )
+            else:
+                columns = {
+                    row["name"]
+                    for row in connection.execute("PRAGMA table_info(contact_submissions)").fetchall()
+                }
+                if "submission_type" not in columns:
+                    connection.execute(
+                        "ALTER TABLE contact_submissions ADD COLUMN submission_type TEXT NOT NULL DEFAULT 'enquiry'"
+                    )
+                if "alert_seen" not in columns:
+                    connection.execute(
+                        "ALTER TABLE contact_submissions ADD COLUMN alert_seen INTEGER NOT NULL DEFAULT 1"
+                    )
+            connection.execute(
+                """
+                CREATE INDEX IF NOT EXISTS idx_contact_appointment_alerts
+                ON contact_submissions (submission_type, alert_seen)
+                """
+            )
     yield
 
 
@@ -140,13 +177,14 @@ def open_database_connection() -> sqlite3.Connection | psycopg.Connection[dict[s
 def store_submission(submission: ContactSubmission) -> int:
     from datetime import datetime, timezone
 
-    placeholders = ", ".join([DB_PLACEHOLDER] * 7)
+    placeholders = ", ".join([DB_PLACEHOLDER] * 9)
+    alert_seen = int(submission.submission_type != "appointment")
     with closing(open_database_connection()) as connection:
         with connection:
             cursor = connection.execute(
                 f"""
                 INSERT INTO contact_submissions
-                    (name, email, phone, area, service, message, created_at)
+                    (name, email, phone, area, service, message, created_at, submission_type, alert_seen)
                 VALUES ({placeholders})
                 RETURNING id
                 """,
@@ -158,6 +196,8 @@ def store_submission(submission: ContactSubmission) -> int:
                     submission.service,
                     submission.message,
                     datetime.now(timezone.utc).isoformat(),
+                    submission.submission_type,
+                    alert_seen,
                 ),
             )
             row = cursor.fetchone()
@@ -281,7 +321,7 @@ def list_enquiries(
             total = count_row["total"]
             rows = connection.execute(
                 f"""
-                SELECT id, name, email, phone, area, service, message, created_at
+                SELECT id, name, email, phone, area, service, message, created_at, submission_type
                 FROM contact_submissions
                 {where_clause}
                 ORDER BY created_at DESC, id DESC
@@ -291,6 +331,44 @@ def list_enquiries(
             ).fetchall()
 
     return {"items": [dict(row) for row in rows], "total": total}
+
+
+@app.get("/api/admin/appointment-alerts")
+def appointment_alerts(request: Request, response: Response) -> dict[str, int]:
+    require_admin(request)
+    response.headers["Cache-Control"] = "no-store"
+
+    with closing(open_database_connection()) as connection:
+        with connection:
+            row = connection.execute(
+                f"""
+                SELECT COUNT(*) AS total
+                FROM contact_submissions
+                WHERE submission_type = {DB_PLACEHOLDER} AND alert_seen = 0
+                """,
+                ["appointment"],
+            ).fetchone()
+
+    return {"count": int(row["total"])}
+
+
+@app.post("/api/admin/appointment-alerts/seen")
+def mark_appointment_alerts_seen(request: Request, response: Response) -> dict[str, int]:
+    require_admin(request)
+    response.headers["Cache-Control"] = "no-store"
+
+    with closing(open_database_connection()) as connection:
+        with connection:
+            cursor = connection.execute(
+                f"""
+                UPDATE contact_submissions
+                SET alert_seen = 1
+                WHERE submission_type = {DB_PLACEHOLDER} AND alert_seen = 0
+                """,
+                ["appointment"],
+            )
+
+    return {"marked": cursor.rowcount}
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

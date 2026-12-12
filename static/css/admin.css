@@ -177,6 +177,47 @@ button:disabled {
   margin-bottom: 0;
 }
 
+.appointment-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #f1c0c5;
+  border-radius: 12px;
+  background: #fff2f3;
+}
+
+.appointment-alert[hidden] {
+  display: none;
+}
+
+.status.error {
+  color: #9b1c1c;
+}
+
+.appointment-alert p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--admin-navy);
+  font-weight: 600;
+}
+
+.appointment-alert-count {
+  display: inline-grid;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--admin-red);
+  font-size: .82rem;
+}
+
 .search-form {
   margin-bottom: 18px;
 }
@@ -214,6 +255,15 @@ button:disabled {
   margin: 0;
   color: var(--admin-navy);
   font-size: 1.15rem;
+}
+
+.request-kind-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #8d1727;
+  background: #fff2f3;
+  font-size: .78rem;
+  font-weight: 700;
 }
 
 .enquiry-card time {
@@ -288,7 +338,8 @@ button:disabled {
   }
 
   .inbox-heading,
-  .search-form {
+  .search-form,
+  .appointment-alert {
     align-items: stretch;
     flex-direction: column;
   }
