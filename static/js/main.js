@@ -36,7 +36,7 @@ function renderWelcomeDialog() {
         <button class="welcome-dialog-close" type="button" aria-label="Close welcome message">&times;</button>
         <span class="eyebrow">A warm welcome</span>
         <h2 id="welcome-title">Welcome to Malens Diagnostics!</h2>
-        <p>We’re glad you’re here. Our team is ready to help with tests, packages and appointments.</p>
+        <p>We’re so happy you’re here. Our friendly team is ready to help with tests, packages or appointments. How can we help you today?</p>
       </div>
     </div>`;
   document.body.appendChild(dialog);
@@ -54,6 +54,15 @@ function renderWelcomeDialog() {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
+
+  let alreadyWelcomed = false;
+  try {
+    alreadyWelcomed = sessionStorage.getItem("malensWelcomeShown") === "true";
+    if (!alreadyWelcomed) sessionStorage.setItem("malensWelcomeShown", "true");
+  } catch (error) {
+    console.warn("Could not save the welcome message visit state.", error);
+  }
+  if (!alreadyWelcomed) dialog.showModal();
 }
 
 function renderFooter() {
