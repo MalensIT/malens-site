@@ -1,8 +1,7 @@
 const NAV = [
   ["Home", "/"], ["About", "/about.html"], ["Packages", "/packages.html"],
   ["Locations", "/locations.html"], ["Health tips", "/health-tips.html"],
-  ["Appointments", "/appointment.html"], ["Patient portal", "/patient-portal.html"],
-  ["Contact", "/contact.html"],
+  ["Appointments", "/appointment.html"], ["Contact", "/contact.html"],
 ];
 
 function renderHeader() {
