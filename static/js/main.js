@@ -44,6 +44,29 @@ function renderFooter() {
   </div></footer>`;
 }
 
+function renderSocialLinks() {
+  const social = document.createElement("aside");
+  social.className = "social-connect";
+  social.setAttribute("aria-label", "Connect with Malens on social media");
+  social.innerHTML = `
+    <p class="social-connect-label">Connect with us</p>
+    <div class="social-connect-links">
+      <a href="https://www.instagram.com/malensmedcare/" target="_blank" rel="noopener noreferrer" aria-label="Visit Malens on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@malensdiagnostics" target="_blank" rel="noopener noreferrer" aria-label="Visit Malens on TikTok (opens in a new tab)">
+        <span class="social-tiktok-icon" aria-hidden="true">♪</span>
+        <span>TikTok</span>
+      </a>
+    </div>`;
+  document.body.appendChild(social);
+}
+
 function renderChat() {
   const wrap = document.createElement("div");
   wrap.innerHTML = `
@@ -335,4 +358,4 @@ function renderChat() {
   });
 }
 
-renderHeader(); renderFooter(); renderChat();
+renderHeader(); renderFooter(); renderSocialLinks(); renderChat();

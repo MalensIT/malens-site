@@ -133,6 +133,13 @@ section{padding:80px 0}
 .service-directory-error a{color:var(--navy);font-weight:600}
 
 /* AI assistant */
+.social-connect{position:fixed;right:20px;bottom:96px;z-index:89;display:grid;gap:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px -18px rgba(22,21,66,.65)}
+.social-connect-label{color:var(--navy);font-size:.82rem;font-weight:700;line-height:1.2}
+.social-connect-links{display:flex;align-items:center;gap:14px}
+.social-connect-links a{display:flex;align-items:center;gap:6px;color:var(--navy);font-size:.82rem;font-weight:600;text-decoration:none}
+.social-connect-links a:hover{color:var(--red)}
+.social-connect-links svg{width:20px;height:20px;flex:none}
+.social-tiktok-icon{font-size:1.45rem;font-weight:700;line-height:1;text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:90;width:62px;height:62px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.7rem;cursor:pointer;box-shadow:0 12px 30px -8px rgba(227,30,36,.6);transition:transform .2s,background .2s}
 .chat-fab:hover{background:var(--red-d)}
 .chat-fab[aria-expanded=true]{transform:rotate(-8deg)}
