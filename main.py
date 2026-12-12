@@ -6,6 +6,7 @@ import sqlite3
 import time
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
+from threading import Lock
 from typing import Any, AsyncIterator
 
 import psycopg
@@ -37,6 +38,7 @@ ADMIN_SESSION_COOKIE = "malens_admin_session"
 ADMIN_SESSION_TTL = 12 * 60 * 60
 ADMIN_SESSIONS: dict[str, float] = {}
 ADMIN_LOGIN_FAILURES: dict[str, list[float]] = {}
+ADMIN_LOGIN_LOCK = Lock()
 
 
 class ContactSubmission(BaseModel):
@@ -205,18 +207,19 @@ def admin_login(credentials: AdminLogin, request: Request, response: Response) -
         raise HTTPException(status_code=503, detail="ADMIN_PASSWORD must contain at least 12 characters.")
 
     client_ip = request.client.host if request.client else "unknown"
-    now = time.time()
-    attempts = [attempt for attempt in ADMIN_LOGIN_FAILURES.get(client_ip, []) if now - attempt < 900]
-    ADMIN_LOGIN_FAILURES[client_ip] = attempts
-    if len(attempts) >= 5:
-        raise HTTPException(status_code=429, detail="Too many sign-in attempts. Try again in 15 minutes.")
+    with ADMIN_LOGIN_LOCK:
+        now = time.time()
+        attempts = [attempt for attempt in ADMIN_LOGIN_FAILURES.get(client_ip, []) if now - attempt < 900]
+        if len(attempts) >= 5:
+            raise HTTPException(status_code=429, detail="Too many sign-in attempts. Try again in 15 minutes.")
 
-    if not hmac.compare_digest(credentials.password.encode("utf-8"), admin_password.encode("utf-8")):
-        attempts.append(now)
-        ADMIN_LOGIN_FAILURES[client_ip] = attempts
-        raise HTTPException(status_code=401, detail="Incorrect password.")
+        if not hmac.compare_digest(credentials.password.encode("utf-8"), admin_password.encode("utf-8")):
+            attempts.append(now)
+            ADMIN_LOGIN_FAILURES[client_ip] = attempts
+            raise HTTPException(status_code=401, detail="Incorrect password.")
 
-    ADMIN_LOGIN_FAILURES.pop(client_ip, None)
+        ADMIN_LOGIN_FAILURES.pop(client_ip, None)
+
     token = secrets.token_urlsafe(32)
     ADMIN_SESSIONS[token] = now + ADMIN_SESSION_TTL
     response.set_cookie(
