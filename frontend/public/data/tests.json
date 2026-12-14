@@ -1,0 +1,9 @@
+[
+  {"name":"Malaria parasite test","category":"Laboratory","turnaround":"Same day","branches":["Main branch"],"available":true},
+  {"name":"Full blood count","category":"Laboratory","turnaround":"Same day","branches":["Main branch"],"available":true},
+  {"name":"Lipid profile","category":"Laboratory","turnaround":"24 hours","branches":["Main branch"],"available":true},
+  {"name":"Fasting blood sugar","category":"Laboratory","turnaround":"Same day","branches":["Main branch"],"available":true},
+  {"name":"Liver function test","category":"Laboratory","turnaround":"24 hours","branches":["Main branch"],"available":true},
+  {"name":"Abdominal ultrasound","category":"Imaging","turnaround":"Same day","branches":["Main branch"],"available":true},
+  {"name":"Chest X-ray","category":"Imaging","turnaround":"Same day","branches":["Main branch"],"available":false}
+]

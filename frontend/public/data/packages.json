@@ -1,0 +1,2207 @@
+[
+ {
+  "id": "wellness-male-mds-special-4",
+  "category": "wellness",
+  "audience": "male",
+  "name": "MDS Special 4",
+  "price": 55000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Total Cholesterol"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-mds-special-5",
+  "category": "wellness",
+  "audience": "male",
+  "name": "MDS Special 5",
+  "price": 90000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-mds-special-6",
+  "category": "wellness",
+  "audience": "male",
+  "name": "MDS Special 6",
+  "price": 130000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "2 Hours Post Prandial",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominopelvic scan",
+     "Prostate Scan",
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-brass-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Brass Plan",
+  "price": 150000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominopelvic scan",
+     "Prostate Scan",
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-copper-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Copper Plan",
+  "price": 180000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Abdominopelvic scan",
+     "Prostate Scan"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-silver-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Silver Plan",
+  "price": 220000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "D-Dimer"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Lung Function Test",
+     "Abdominopelvic scan",
+     "Prostate Scan"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-gold-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Gold Plan",
+  "price": 280000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test (TSH, T3 & T4)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Echocardiogram (ECHO)",
+     "LDH"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Lung Function Test",
+     "Abdominopelvic scan",
+     "Prostate Scan"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-diamond-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Diamond Plan",
+  "price": 360000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Complete Thyroid Function Test (TSH, free T3, free T4, total T3 & total T4)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Echocardiogram (ECHO)",
+     "D-Dimer",
+     "Troponin I",
+     "CK-MB",
+     "LDH",
+     "AST"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Abdominoprostate Scan",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test",
+     "CEA",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-platinum-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Platinum Plan",
+  "price": 500000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Haemoglobin A1C",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Phosphorous",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Stress Test",
+     "Echocardiogram (ECHO)",
+     "Troponin I",
+     "D-Dimer",
+     "CK-MB",
+     "AST",
+     "LDH"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominoprostate scan",
+     "Chest X-Ray",
+     "Digital Spine X-Ray (Lumbosacral)",
+     "Breast Scan",
+     "Brain CT",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test",
+     "CEA",
+     "Faecal Occult Blood",
+     "Colonoscopy"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Fundus photography (Eye retinal check)",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-male-platinum-special-plan",
+  "category": "wellness",
+  "audience": "male",
+  "name": "Platinum Special Plan",
+  "price": 720000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Blood Iron Study",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool MCS",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Haemoglobin A1C",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Phosphorous",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Stress Test",
+     "Echocardiogram (ECHO)",
+     "Troponin I",
+     "D-Dimer",
+     "CK-MB",
+     "AST",
+     "LDH",
+     "Hs-CRP",
+     "NT-ProBNP"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominal scan",
+     "Prostate Scan",
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "CT scan of any choice",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "PSA Test",
+     "CEA",
+     "CA 19-9",
+     "Alpha feto protein",
+     "Faecal Occult Blood",
+     "Colonoscopy",
+     "Gastroscopy"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Fundus photography (Eye retinal)",
+     "OCT eye test (glaucoma screening)",
+     "Dental Examination",
+     "Dental scaling & polishing",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-mds-special-4",
+  "category": "wellness",
+  "audience": "female",
+  "name": "MDS Special 4",
+  "price": 55000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Total Cholesterol"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-mds-special-5",
+  "category": "wellness",
+  "audience": "female",
+  "name": "MDS Special 5",
+  "price": 95000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear Test",
+     "Breast scan"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-mds-special-6",
+  "category": "wellness",
+  "audience": "female",
+  "name": "MDS Special 6",
+  "price": 135000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "2 Hours Post Prandial",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominopelvic scan",
+     "Breast scan",
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear Test"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-brass-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Brass Plan",
+  "price": 165000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominopelvic scan",
+     "Breast scan or mammography",
+     "Chest X-Ray"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-copper-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Copper Plan",
+  "price": 190000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Abdominopelvic scan",
+     "Breast scan or mammography (40 yrs & above)"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-silver-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Silver Plan",
+  "price": 240000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone & joint health",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "D-Dimer"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Lung Function Test",
+     "Abdominopelvic scan",
+     "Breast scan or mammography (40 yrs & above)"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-gold-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Gold Plan",
+  "price": 330000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Calcium",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Thyroid Function Test (TSH, T3 & T4)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Echocardiogram (ECHO)",
+     "Troponin I",
+     "LDH"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Lung Function Test",
+     "Abdominopelvic scan",
+     "Breast scan or mammography (40 yrs & above)"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap smear",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-diamond-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Diamond Plan",
+  "price": 410000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Glycated Haemoglobin (HBA1c)",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Thyroid health",
+    "items": [
+     "Complete Thyroid Function Test (TSH, free T3, free T4, total T3 & total T4)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Echocardiogram (ECHO)",
+     "D-Dimer",
+     "Troponin I",
+     "CK-MB",
+     "LDH",
+     "AST"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "Breast Scan",
+     "Mammography (40 yrs & above)",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap Smear",
+     "CEA",
+     "Faecal Occult Blood"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-platinum-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Platinum Plan",
+  "price": 520000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Haemoglobin A1C",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Phosphorous",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Stress Test",
+     "Echocardiogram (ECHO)",
+     "Troponin I",
+     "D-Dimer",
+     "CK-MB",
+     "AST",
+     "LDH"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominopelvic scan",
+     "Chest X-Ray",
+     "Digital Spine X-Ray (Lumbosacral)",
+     "Breast Scan",
+     "Mammography (40 yrs & above)",
+     "Brain CT",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "Pap Smear Test",
+     "CEA",
+     "Faecal Occult Blood",
+     "Colonoscopy"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Fundus photography (Eye retinal check)",
+     "Dental Examination",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wellness-female-platinum-special-plan",
+  "category": "wellness",
+  "audience": "female",
+  "name": "Platinum Special Plan",
+  "price": 750000,
+  "groups": [
+   {
+    "title": "General health",
+    "items": [
+     "Pre & Post Physical Exam (BP, BMI)"
+    ]
+   },
+   {
+    "title": "Blood, infection & immunity",
+    "items": [
+     "Full Blood Count",
+     "Peripheral blood film comment",
+     "Erythrocyte Sedimentation Rate",
+     "Blood Iron Study",
+     "Malaria Parasite",
+     "Widal",
+     "Hepatitis B",
+     "Hepatitis C",
+     "HIV (optional)"
+    ]
+   },
+   {
+    "title": "Urine & digestive health",
+    "items": [
+     "Urine Analysis",
+     "Stool Analysis",
+     "Stool MCS",
+     "Stool Helicobacter Pylori (Ulcer Test)"
+    ]
+   },
+   {
+    "title": "Diabetes & metabolic health",
+    "items": [
+     "Fasting Plasma Glucose",
+     "Haemoglobin A1C",
+     "Fasting Lipid Profile"
+    ]
+   },
+   {
+    "title": "Bone, joint & inflammation",
+    "items": [
+     "Uric acid",
+     "Total Calcium",
+     "Phosphorous",
+     "Rheumatoid factor",
+     "C-Reactive Protein"
+    ]
+   },
+   {
+    "title": "Liver & kidney health",
+    "items": [
+     "Complete Liver Profile",
+     "Renal Function Test (E/U/Cr)"
+    ]
+   },
+   {
+    "title": "Heart & circulation",
+    "items": [
+     "Electrocardiogram (ECG)",
+     "Stress Test",
+     "Echocardiogram (ECHO)",
+     "Troponin I",
+     "D-Dimer",
+     "CK-MB",
+     "AST",
+     "LDH",
+     "Hs-CRP",
+     "NT-ProBNP"
+    ]
+   },
+   {
+    "title": "Imaging & organ screening",
+    "items": [
+     "Abdominal scan",
+     "Chest X-Ray",
+     "Lumbosacral X-Ray",
+     "CT scan of any choice",
+     "Lung Function Test"
+    ]
+   },
+   {
+    "title": "Cancer & sex-specific screening",
+    "items": [
+     "CEA",
+     "CA 19-9",
+     "Alpha feto protein",
+     "Faecal Occult Blood",
+     "Colonoscopy",
+     "Gastroscopy"
+    ]
+   },
+   {
+    "title": "Sensory & preventive examinations",
+    "items": [
+     "Eye Examination",
+     "Eye Pressure check",
+     "Fundus photography (Eye retinal)",
+     "OCT eye test (glaucoma screening)",
+     "Dental Examination",
+     "Dental scaling & polishing",
+     "Audiometry"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-female-basic-sti-screening",
+  "category": "sti",
+  "audience": "female",
+  "name": "Basic STI Screening",
+  "price": 45500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Chlamydia",
+     "Gonorrhea"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-female-standard-sti-screening",
+  "category": "sti",
+  "audience": "female",
+  "name": "Standard STI Screening",
+  "price": 75000,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Chlamydia",
+     "Gonorrhea",
+     "Urinalysis",
+     "Urine M/C/S",
+     "HVS Swab"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-female-premium-sti-screening",
+  "category": "sti",
+  "audience": "female",
+  "name": "Premium STI Screening",
+  "price": 85000,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Chlamydia",
+     "Gonorrhea",
+     "Urine M/C/S",
+     "High Vaginal Swab (HVS)",
+     "Herpes Simplex Virus (HSV)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-male-basic-sti-screening",
+  "category": "sti",
+  "audience": "male",
+  "name": "Basic STI Screening",
+  "price": 37500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Gonorrhea"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-male-standard-sti-screening",
+  "category": "sti",
+  "audience": "male",
+  "name": "Standard STI Screening",
+  "price": 64500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Chlamydia",
+     "Gonorrhea",
+     "Urinalysis",
+     "Urine M/C/S",
+     "Urethral Swab"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sti-male-premium-sti-screening",
+  "category": "sti",
+  "audience": "male",
+  "name": "Premium STI Screening",
+  "price": 98500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "HIV 1 & 2",
+     "Hepatitis B",
+     "Hepatitis C",
+     "VDRL (Syphilis)",
+     "Chlamydia",
+     "Gonorrhea",
+     "Urine M/C/S",
+     "Urethral Swab",
+     "Herpes Simplex Virus (HSV)",
+     "Seminal Fluid Analysis"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cardiac-all-cardiac-enzymes-basic-screening",
+  "category": "cardiac",
+  "audience": "all",
+  "name": "Cardiac Enzymes: Basic Screening",
+  "price": 42500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "Troponin I",
+     "CK-MB (Creatine Kinase, Myocardial Band)",
+     "Myoglobin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cardiac-all-cardiac-enzymes-basic-plus-screening",
+  "category": "cardiac",
+  "audience": "all",
+  "name": "Cardiac Enzymes: Basic Plus Screening",
+  "price": 64500,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "Troponin I",
+     "CK-MB (Creatine Kinase, Myocardial Band)",
+     "Myoglobin",
+     "NT-ProBNP"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cardiac-all-cardiac-enzymes-standard-screening",
+  "category": "cardiac",
+  "audience": "all",
+  "name": "Cardiac Enzymes: Standard Screening",
+  "price": 130200,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "Fasting Lipid Profile",
+     "ECG",
+     "Chest X-Ray",
+     "Blood Pressure Check",
+     "LDH (Lactate Dehydrogenase)",
+     "Troponin I",
+     "D-Dimer",
+     "AST (Aspartate Aminotransferase)",
+     "CK-MB (Creatine Kinase, Myocardial Band)",
+     "C-Reactive Protein (Hs-CRP)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cardiac-all-cardiac-enzymes-premium-screening",
+  "category": "cardiac",
+  "audience": "all",
+  "name": "Cardiac Enzymes: Premium Screening",
+  "price": 325700,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "Fasting Lipid Profile",
+     "Total Calcium",
+     "ECG",
+     "Echocardiogram",
+     "Chest X-Ray",
+     "Blood Pressure Check",
+     "LDH (Lactate Dehydrogenase)",
+     "Troponin I",
+     "Myoglobin",
+     "D-Dimer",
+     "AST (Aspartate Aminotransferase)",
+     "NT-ProBNP",
+     "CK-MB (Creatine Kinase, Myocardial Band)",
+     "Brain CT Scan",
+     "Stress ECG Test",
+     "C-Reactive Protein (Hs-CRP)",
+     "Urinalysis",
+     "Full Blood Count"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diabetes-all-diabetes-screening",
+  "category": "diabetes",
+  "audience": "all",
+  "name": "Diabetes Screening",
+  "price": null,
+  "groups": [
+   {
+    "title": "Tests included",
+    "items": [
+     "Fasting Blood Sugar",
+     "2-Hours Post Prandial (2HPP)",
+     "Haemoglobin A1C (HbA1c)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cancer-male-standard-cancer-screening",
+  "category": "cancer",
+  "audience": "male",
+  "name": "Standard Cancer Screening",
+  "price": null,
+  "groups": [
+   {
+    "title": "Prostate cancer screening",
+    "items": [
+     "PSA",
+     "Prostate scan"
+    ]
+   },
+   {
+    "title": "Colorectal cancer screening",
+    "items": [
+     "Faecal Occult Blood",
+     "CEA"
+    ]
+   },
+   {
+    "title": "Liver cancer screening",
+    "items": [
+     "Alpha feto protein"
+    ]
+   },
+   {
+    "title": "Lung and pancreatic cancer screening",
+    "items": [
+     "CA 19-9"
+    ]
+   },
+   {
+    "title": "Imaging",
+    "items": [
+     "Abdominopelvic scan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cancer-male-premium-cancer-screening",
+  "category": "cancer",
+  "audience": "male",
+  "name": "Premium Cancer Screening",
+  "price": null,
+  "groups": [
+   {
+    "title": "Prostate cancer screening",
+    "items": [
+     "PSA (total & free)",
+     "Transrectal scan"
+    ]
+   },
+   {
+    "title": "Colorectal cancer screening",
+    "items": [
+     "Faecal Occult Blood",
+     "CEA",
+     "Colonoscopy"
+    ]
+   },
+   {
+    "title": "Liver cancer screening",
+    "items": [
+     "Alpha feto protein"
+    ]
+   },
+   {
+    "title": "Lung and pancreatic cancer screening",
+    "items": [
+     "CA 19-9"
+    ]
+   },
+   {
+    "title": "Imaging",
+    "items": [
+     "Abdominopelvic scan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cancer-female-standard-cancer-screening",
+  "category": "cancer",
+  "audience": "female",
+  "name": "Standard Cancer Screening",
+  "price": null,
+  "groups": [
+   {
+    "title": "Breast cancer screening",
+    "items": [
+     "Mammogram",
+     "Breast scan",
+     "CA 15-3"
+    ]
+   },
+   {
+    "title": "Cervical cancer screening",
+    "items": [
+     "Pap smear"
+    ]
+   },
+   {
+    "title": "Ovarian cancer screening",
+    "items": [
+     "CA 125"
+    ]
+   },
+   {
+    "title": "Lung and pancreatic cancer screening",
+    "items": [
+     "CA 19-9"
+    ]
+   },
+   {
+    "title": "Liver cancer screening",
+    "items": [
+     "Alpha feto protein",
+     "Abdominopelvic scan"
+    ]
+   },
+   {
+    "title": "Colorectal cancer screening",
+    "items": [
+     "CEA",
+     "Faecal Occult Blood"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cancer-female-premium-cancer-screening",
+  "category": "cancer",
+  "audience": "female",
+  "name": "Premium Cancer Screening",
+  "price": null,
+  "groups": [
+   {
+    "title": "Breast cancer screening",
+    "items": [
+     "Mammogram",
+     "Breast scan",
+     "CA 15-3"
+    ]
+   },
+   {
+    "title": "Cervical cancer screening",
+    "items": [
+     "Pap smear"
+    ]
+   },
+   {
+    "title": "Ovarian cancer screening",
+    "items": [
+     "CA 125"
+    ]
+   },
+   {
+    "title": "Lung and pancreatic cancer screening",
+    "items": [
+     "CA 19-9"
+    ]
+   },
+   {
+    "title": "Liver cancer screening",
+    "items": [
+     "Alpha feto protein",
+     "Abdominopelvic scan"
+    ]
+   },
+   {
+    "title": "Colorectal cancer screening",
+    "items": [
+     "CEA",
+     "Faecal Occult Blood",
+     "Colonoscopy"
+    ]
+   }
+  ]
+ }
+]
