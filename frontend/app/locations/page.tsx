@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LocationsPage } from "@/components/PublicPages";
+import { LocalLocationContent } from "@/components/LocalSearchContent";
 
 export const metadata: Metadata = {
   title: "Our Diagnostic Centre Locations in Ikorodu & Lekki",
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LocationsPage />;
+  return (
+    <>
+      <LocationsPage />
+      <LocalLocationContent />
+    </>
+  );
 }
