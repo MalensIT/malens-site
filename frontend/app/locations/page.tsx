@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { LocationsPage } from "@/components/PublicPages";
 
 export const metadata: Metadata = {
-  title: "Our Locations",
-  description: "Find a Malens centre in Ikorodu or Lekki, Lagos.",
+  title: "Our Diagnostic Centre Locations in Ikorodu & Lekki",
+  description:
+    "Find Malens Diagnostics branches in Ijede, Library, Ebute, Agric, Odogunyan and Lekki, Lagos. View branch addresses and plan your visit.",
+  alternates: { canonical: "/locations" },
 };
 
 export default function Page() {
