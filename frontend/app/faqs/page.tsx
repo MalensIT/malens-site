@@ -67,11 +67,33 @@ const groups = [
   },
 ];
 
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: groups.flatMap((group) =>
+    group.items.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    }))
+  ),
+};
+
 export default function FAQsPage() {
   const totalQuestions = groups.reduce((sum, group) => sum + group.items.length, 0);
 
   return (
     <main className="faq-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="page-head faq-hero">
         <div className="container">
           <div className="faq-hero-copy">
