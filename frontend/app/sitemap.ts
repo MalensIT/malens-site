@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://malens-site.vercel.app").replace(/\\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://malens-site.vercel.app").replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return pages.map(({ path, priority, changeFrequency }) => ({
-    url: `${siteUrl}${path}`,
+    url: \`${siteUrl}${path}\`,
     changeFrequency,
     priority,
   }));
