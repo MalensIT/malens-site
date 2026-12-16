@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
 <body>
 <div id="site-header"></div>
@@ -28,7 +28,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img src="/images/hero.png" alt="Malens Diagnostics team at work" onerror="this.remove()">
+        <img src="/images/lab-scientist.jpg" alt="Black laboratory scientist handling a sample">
       </div>
     </div>
   </section>
@@ -61,23 +61,93 @@
       <span class="eyebrow">Advanced diagnostics</span>
       <h2>Technology that helps bring answers into focus</h2>
       <p class="lead">Explore some of the specialist equipment used across diagnostic, eye and dental care.</p>
-      <div class="equipment-grid">
-        <figure class="equipment-card">
-          <img src="/images/ct-scanner.png" alt="CT scanner in a diagnostic imaging room" width="1280" height="720" loading="lazy">
-          <figcaption><strong>CT scanning</strong><span>Detailed cross-sectional imaging</span></figcaption>
-        </figure>
-        <figure class="equipment-card">
-          <img src="/images/xray.png" alt="X-ray machine in a radiology room" width="1280" height="720" loading="lazy">
-          <figcaption><strong>X-ray imaging</strong><span>Clear views to support diagnosis</span></figcaption>
-        </figure>
-        <figure class="equipment-card">
-          <img src="/images/eye-exam.png" alt="Eye examination equipment in an optometry room" width="1280" height="720" loading="lazy">
-          <figcaption><strong>Eye examinations</strong><span>Precision instruments for eye care</span></figcaption>
-        </figure>
-        <figure class="equipment-card">
-          <img src="/images/dental-care.png" alt="Dental chair and equipment in a treatment room" width="1280" height="720" loading="lazy">
-          <figcaption><strong>Dental care</strong><span>Modern equipment for comfortable visits</span></figcaption>
-        </figure>
+      <div class="image-slideshow" id="home-slideshow" role="region" aria-roledescription="carousel" aria-label="Malens diagnostic and healthcare services">
+        <div class="slideshow-track">
+          <figure class="slideshow-slide">
+            <img src="/images/lab-scientist.jpg" alt="Black laboratory scientist handling a sample" loading="lazy">
+            <figcaption><strong>Laboratory services</strong><span>Careful sample handling by trained professionals</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/ultrasound-scan.jpg" alt="Ultrasound scanning equipment" loading="lazy">
+            <figcaption><strong>Ultrasound</strong><span>Imaging to support clinical assessment</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/ct-machine.jpg" alt="CT scanner in a modern imaging room" loading="lazy">
+            <figcaption><strong>CT scanning</strong><span>Detailed cross-sectional imaging</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/xray-machine.jpg" alt="X-ray machine in a radiology room" loading="lazy">
+            <figcaption><strong>X-ray imaging</strong><span>Diagnostic imaging services</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/xray-technician.png" alt="Black radiography professional operating an X-ray machine" loading="lazy">
+            <figcaption><strong>Radiography team</strong><span>Skilled staff supporting diagnostic imaging</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/eye-doctor.jpg" alt="Black female eye-care professional wearing glasses" loading="lazy">
+            <figcaption><strong>Eye care</strong><span>Professional vision and eye-health checks</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/eye-doctor-2.jpg" alt="Black male healthcare professional" loading="lazy">
+            <figcaption><strong>Care from our team</strong><span>Qualified professionals supporting your health</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/dentist.jpg" alt="Black dentist caring for a patient" loading="lazy">
+            <figcaption><strong>Dental care</strong><span>Oral health assessments and care</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/frontdesk.jpg" alt="Black front-desk professional assisting a caller" loading="lazy">
+            <figcaption><strong>A warm welcome</strong><span>Our team is ready to help with your visit</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/xray-patient.jpg" alt="Patient positioned for an X-ray examination" loading="lazy">
+            <figcaption><strong>X-ray examination</strong><span>Imaging carried out by trained professionals</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/sample-tubes.jpg" alt="Laboratory sample tubes prepared for testing" loading="lazy">
+            <figcaption><strong>Laboratory samples</strong><span>Samples prepared for diagnostic testing</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/sample-collection.jpg" alt="Black healthcare professional taking a blood sample from a patient" loading="lazy">
+            <figcaption><strong>Sample collection</strong><span>Professional sample collection in a clinical setting</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/health-screening.jpg" alt="Blood-pressure check during a health screening" loading="lazy">
+            <figcaption><strong>Health screening</strong><span>Routine checks to support a broader picture of health</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/endoscopy.jpg" alt="Black clinical professional assisting with an endoscopy procedure" loading="lazy">
+            <figcaption><strong>Endoscopy</strong><span>A clinician uses a flexible camera to examine inside the body</span></figcaption>
+          </figure>
+          <figure class="slideshow-slide" hidden>
+            <img src="/images/spirometry.jpg" alt="Spirometry test results on a computer monitor" loading="lazy">
+            <figcaption><strong>Spirometry</strong><span>A breathing test measures how much and how quickly you breathe out</span></figcaption>
+          </figure>
+        </div>
+        <div class="slideshow-controls">
+          <div class="slideshow-dots" role="group" aria-label="Choose a slideshow image">
+            <button type="button" class="active" aria-label="Show slide 1: Laboratory services" aria-current="true"></button>
+            <button type="button" aria-label="Show slide 2: Ultrasound"></button>
+            <button type="button" aria-label="Show slide 3: CT scanning"></button>
+            <button type="button" aria-label="Show slide 4: X-ray imaging"></button>
+            <button type="button" aria-label="Show slide 5: Radiography team"></button>
+            <button type="button" aria-label="Show slide 6: Eye care"></button>
+            <button type="button" aria-label="Show slide 7: Care from our team"></button>
+            <button type="button" aria-label="Show slide 8: Dental care"></button>
+            <button type="button" aria-label="Show slide 9: A warm welcome"></button>
+            <button type="button" aria-label="Show slide 10: X-ray examination"></button>
+            <button type="button" aria-label="Show slide 11: Laboratory samples"></button>
+            <button type="button" aria-label="Show slide 12: Sample collection"></button>
+            <button type="button" aria-label="Show slide 13: Health screening"></button>
+            <button type="button" aria-label="Show slide 14: Endoscopy"></button>
+            <button type="button" aria-label="Show slide 15: Spirometry"></button>
+          </div>
+          <div class="slideshow-buttons">
+            <button type="button" data-slide-prev aria-label="Previous slide">‹</button>
+            <button type="button" class="slideshow-toggle" data-slide-toggle aria-label="Pause slideshow">Pause</button>
+            <button type="button" data-slide-next aria-label="Next slide">›</button>
+          </div>
+        </div>
       </div>
       <p class="image-credit">
         Illustrative images; equipment and services may vary by location.
@@ -87,7 +157,7 @@
 
   <section>
     <div class="container split">
-      <div class="about-img"><img src="/images/about.png" alt="Inside the Malens laboratory" onerror="this.remove()"></div>
+      <div class="about-img"><img src="/images/lab-scientist.jpg" alt="Black laboratory scientist working with diagnostic samples"></div>
       <div>
         <span class="eyebrow">About Malens</span>
         <h2>Healthcare you can trust</h2>
@@ -109,6 +179,6 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="/js/main.js?v=16"></script>
+<script src="/js/main.js?v=17"></script>
 </body>
 </html>

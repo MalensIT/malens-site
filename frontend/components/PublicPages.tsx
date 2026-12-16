@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CallToAction, PageHero } from "./PageBits";
 import BranchList from "./BranchList";
 import { AppointmentForm, ContactEnquiryForm } from "./ContactForms";
+import ImageSlideshow from "./ImageSlideshow";
 import PackageList from "./PackageList";
 import ServiceDirectory from "./ServiceDirectory";
 
@@ -31,7 +32,7 @@ export function HomePage() {
           </div>
           <div className="home-hero-media">
             <div className="home-hero-image">
-              <img src="/images/hero.png" alt="Malens healthcare professional in a diagnostic laboratory" fetchPriority="high" />
+              <img src="/images/lab-scientist.jpg" alt="Black laboratory scientist handling a sample" fetchPriority="high" />
             </div>
             <div className="home-hero-card">
               <span className="home-hero-card-mark" aria-hidden="true">6</span>
@@ -69,25 +70,13 @@ export function HomePage() {
           <span className="eyebrow">Advanced diagnostics</span>
           <h2>Technology that helps bring answers into focus</h2>
           <p className="lead">Explore some of the specialist equipment used across diagnostic, eye and dental care.</p>
-          <div className="equipment-grid">
-            {[
-              ["/images/ct-scanner.png", "CT scanning", "Detailed cross-sectional imaging"],
-              ["/images/xray.png", "X-ray imaging", "Clear views to support diagnosis"],
-              ["/images/eye-exam.png", "Eye examinations", "Precision instruments for eye care"],
-              ["/images/dental-care.png", "Dental care", "Modern equipment for comfortable visits"],
-            ].map(([src, title, description]) => (
-              <figure className="equipment-card" key={title}>
-                <img src={src} alt={title} loading="lazy" />
-                <figcaption><strong>{title}</strong><span>{description}</span></figcaption>
-              </figure>
-            ))}
-          </div>
+          <ImageSlideshow />
           <p className="image-credit">Illustrative images; equipment and services may vary by location.</p>
         </div>
       </section>
       <section className="home-about">
         <div className="container split">
-          <div className="about-img"><img src="/images/about.png" alt="Inside the Malens laboratory" loading="lazy" /></div>
+          <div className="about-img"><img src="/images/lab-scientist.jpg" alt="Black laboratory scientist working with diagnostic samples" loading="lazy" /></div>
           <div><span className="eyebrow">About Malens</span><h2>Healthcare you can trust</h2>
             <p className="lead">Our name and our logo say it best: two caring hands around the people we serve. We combine modern diagnostics with warm, respectful service.</p>
             <Link className="btn btn-navy" href="/about">Learn more about us</Link>
@@ -104,7 +93,7 @@ export function HomePage() {
 export function AboutPage() {
   return (
     <main>
-      <PageHero eyebrow="About us" title={<>Care you can trust,<br />results you can rely on.</>} image="/images/about.png" alt="Modern Malens diagnostic laboratory">
+      <PageHero eyebrow="About us" title={<>Care you can trust,<br />results you can rely on.</>} image="/images/lab-scientist.jpg" alt="Black laboratory scientist working with diagnostic samples">
         Malens Diagnostic and Healthcare Services Limited is a diagnostic and healthcare provider serving families and organisations across Ikorodu and Lekki, Lagos.
       </PageHero>
       <section className="strip"><div className="container strip-grid">
@@ -113,7 +102,7 @@ export function AboutPage() {
         <div><h3>Wide range of tests</h3><p>Laboratory, imaging, cardiology and more.</p></div>
       </div></section>
       <section><div className="container split">
-        <div className="about-img"><img src="/images/hero.png" alt="Malens healthcare professional in a laboratory" loading="lazy" /></div>
+        <div className="about-img"><img src="/images/xray-technician.png" alt="Black radiography professional preparing an X-ray machine" loading="lazy" /></div>
         <div><span className="eyebrow">Our story</span><h2>Healthcare built around people</h2>
           <p className="lead">Our logo shows two hands holding a family around a cross. That is how we work: accurate diagnostics delivered with warmth and respect, so you can make confident decisions about your health.</p>
           <Link className="btn btn-navy" href="/contact">Talk to us</Link>
@@ -126,10 +115,10 @@ export function AboutPage() {
       <section><div className="container"><span className="eyebrow">Our values</span><h2>Professional standards and ethical service</h2>
         <p className="lead">We adhere to the most stringent professional standards and ethics, being responsible, accountable and uncompromising in quality and integrity.</p>
       </div></section>
-      <section className="billboard-section"><div className="container billboard-layout">
-        <div className="billboard-photo"><img src="/images/malens-billboard.jpeg" alt="Malens Medcare roadside billboard in Lagos" loading="lazy" /></div>
-        <div><span className="eyebrow">Growing with Lagos</span><h2>Rooted in the communities we serve</h2>
-          <p>This billboard is one small sign of Malens' presence on the ground, bringing diagnostic and healthcare services closer to people and families.</p>
+      <section className="community-section"><div className="container community-layout">
+        <div className="community-photo"><img src="/images/frontdesk.jpg" alt="Black front-desk professional assisting a caller" loading="lazy" /></div>
+        <div><span className="eyebrow">Our people</span><h2>A local team, here to help</h2>
+          <p>From the first welcome to your tests and results, our team supports families and organisations across Ikorodu and Lekki.</p>
         </div>
       </div></section>
       <CallToAction title="Experience the Malens difference">Visit any of our centres or send us an enquiry today.</CallToAction>
@@ -138,22 +127,22 @@ export function AboutPage() {
 }
 
 const serviceCards = [
-  ["Laboratory testing", "/images/about.png", "Laboratory testing examines samples such as blood and urine. The results can help clinicians investigate symptoms, check health or monitor a condition and its treatment.", ["Blood and urine tests", "Microbiology investigations"]],
-  ["Diagnostic imaging", "/images/ct-scanner.png", "Imaging uses different technologies to create pictures of structures inside the body and help clinicians assess health concerns. Your clinician can advise which examination may be appropriate.", ["CT scan and MRI", "X-ray and ultrasound", "Mammography"]],
-  ["Cardiac diagnostics", "/images/service-cardiac.svg", "An ECG records the heart's electrical activity, while an ECHO uses ultrasound to show the heart's structure and movement. A clinician reviews the results alongside your symptoms and health history.", ["ECG", "Echocardiography (ECHO)"]],
-  ["Eye care", "/images/eye-exam.png", "Vision and eye-health checks use specialist equipment to assess your eyesight and help identify concerns. Contact us to confirm which examinations are offered at your centre.", []],
-  ["Dental care", "/images/dental-care.png", "A dental assessment focuses on your oral health and can help identify concerns that may need follow-up. Contact our team for available services and appointment details.", []],
-  ["Endoscopy and spirometry", "/images/service-lung-testing.svg", "Spirometry measures how much air you can breathe out and how quickly. Endoscopy uses a flexible camera to examine inside the body; ask our team which procedures are available and how to prepare.", []],
-  ["Health screening packages", "/images/service-screening.svg", "Screening packages bring selected checks together to give a broader picture of health or assess specific concerns. The tests included depend on the package and your needs.", []],
-  ["Home sample collection", "/images/service-home-collection.svg", "Where available, a trained team member can collect a requested sample at your home or office. Contact us to confirm availability, preparation instructions and scheduling.", []],
-  ["Corporate wellness", "/images/service-corporate.svg", "We work with organisations to arrange staff screening and healthcare programmes. Contact us to discuss your team's needs, available services and logistics.", []],
-  ["Consultation", "/images/service-consultation.svg", "Speak with a clinician about your concerns, suitable tests or what your results may mean. They can explain possible follow-up options based on your situation.", []],
+  ["Laboratory testing", "/images/sample-tubes.jpg", "Laboratory testing examines samples such as blood and urine. The results can help clinicians investigate symptoms, check health or monitor a condition and its treatment.", ["Blood and urine tests", "Microbiology investigations"]],
+  ["Diagnostic imaging", "/images/ct-machine.jpg", "Imaging uses different technologies to create pictures of structures inside the body and help clinicians assess health concerns. Your clinician can advise which examination may be appropriate.", ["CT scan and MRI", "X-ray and ultrasound", "Mammography"]],
+  ["Cardiac diagnostics", "/images/ultrasound-scan.jpg", "An ECG records the heart's electrical activity, while an ECHO uses ultrasound to show the heart's structure and movement. A clinician reviews the results alongside your symptoms and health history.", ["ECG", "Echocardiography (ECHO)"]],
+  ["Eye care", "/images/eye-doctor.jpg", "Vision and eye-health checks use specialist equipment to assess your eyesight and help identify concerns. Contact us to confirm which examinations are offered at your centre.", []],
+  ["Dental care", "/images/dentist.jpg", "A dental assessment focuses on your oral health and can help identify concerns that may need follow-up. Contact our team for available services and appointment details.", []],
+  ["Endoscopy and spirometry", "/images/endoscopy.jpg", "Spirometry measures how much air you can breathe out and how quickly. Endoscopy uses a flexible camera to examine inside the body; ask our team which procedures are available and how to prepare.", []],
+  ["Health screening packages", "/images/health-screening.jpg", "Screening packages bring selected checks together to give a broader picture of health or assess specific concerns. The tests included depend on the package and your needs.", []],
+  ["Home sample collection", "/images/sample-collection.jpg", "Where available, a trained team member can collect a requested sample at your home or office. Contact us to confirm availability, preparation instructions and scheduling.", []],
+  ["Corporate wellness", "/images/health-screening.jpg", "We work with organisations to arrange staff screening and healthcare programmes. Contact us to discuss your team's needs, available services and logistics.", []],
+  ["Consultation", "/images/eye-doctor-2.jpg", "Speak with a clinician about your concerns, suitable tests or what your results may mean. They can explain possible follow-up options based on your situation.", []],
 ] as const;
 
 export function ServicesPage() {
   return (
     <main>
-      <PageHero eyebrow="Malens Diagnostic and Healthcare" title="Our services" image="/images/ct-scanner.png" alt="CT scanner in a diagnostic imaging room">
+      <PageHero eyebrow="Malens Diagnostic and Healthcare" title="Our services" image="/images/ct-machine.jpg" alt="CT scanner in an imaging suite">
         Explore our diagnostic, laboratory and healthcare services, including a detailed catalogue of tests, scans and procedures.
         <br /><Link className="btn btn-red" href="/contact">Ask about a service</Link>
       </PageHero>
@@ -187,7 +176,7 @@ export function ServicesPage() {
 export function PackagesPage() {
   return (
     <main>
-      <PageHero eyebrow="Packages" title={<>Screening packages<br />for every need.</>} image="/images/eye-exam.png" alt="Eye examination equipment in an optometry room">
+      <PageHero eyebrow="Packages" title={<>Screening packages<br />for every need.</>} image="/images/eye-doctor.jpg" alt="Black eye-care professional checking a patient's glasses">
         Choose a package, see exactly which tests it includes, and request an appointment. Our team will confirm the branch and time with you.
       </PageHero>
       <section className="packages-section"><div className="container"><PackageList />
@@ -201,7 +190,7 @@ export function PackagesPage() {
 export function LocationsPage() {
   return (
     <main>
-      <PageHero eyebrow="Our locations" title={<>Six centres,<br />close to you.</>} image="/images/ct-scanner.png" alt="CT scanner in a diagnostic imaging room">
+      <PageHero eyebrow="Our locations" title={<>Six centres,<br />close to you.</>} image="/images/ct-machine.jpg" alt="CT scanner in an imaging suite">
         Visit any Malens centre across Ikorodu and Lekki, Lagos. Tap a branch to get directions or call the team.
       </PageHero>
       <section className="locations-section"><div className="container"><BranchList /></div></section>
@@ -227,7 +216,7 @@ export function HealthTipsPage() {
 
   return (
     <main>
-      <PageHero eyebrow="Helpful health information" title="Health tips & test guide" image="/images/hero.png" alt="Healthcare professional working in a diagnostic laboratory">
+      <PageHero eyebrow="Helpful health information" title="Health tips & test guide" image="/images/lab-scientist.jpg" alt="Black laboratory scientist working with diagnostic samples">
         Get ready for your appointment and learn, in plain language, what some of the tests and scans listed by Malens are used to examine.
         <div className="hero-actions"><a className="btn btn-red" href="#tests-and-scans">Explore tests and scans</a><Link className="hero-health-link" href="/contact">Ask our team</Link></div>
       </PageHero>
@@ -251,7 +240,7 @@ export function HealthTipsPage() {
 export function ContactPage() {
   return (
     <main>
-      <PageHero eyebrow="Contact us" title="We're here to help." image="/images/contact-staff.png" alt="Malens staff member assisting a caller at the front desk">
+      <PageHero eyebrow="Contact us" title="We're here to help." image="/images/frontdesk.jpg" alt="Black Malens front-desk professional assisting a caller">
         Ask us about a test, screening package, or the Malens centre nearest to you. Our team will be glad to assist.
         <div className="contact-quick-links"><a className="btn btn-red" href="tel:+2348150802089">Call 0815 080 2089</a><a className="btn btn-ghost" href="tel:+2349167673101">Call 0916 767 3101</a><a className="btn btn-ghost" href="mailto:malensdiagnosticsolutions16@gmail.com">Email us</a></div>
       </PageHero>
@@ -263,7 +252,7 @@ export function ContactPage() {
 export function AppointmentPage() {
   return (
     <main>
-      <PageHero eyebrow="Appointments" title="Request an appointment." image="/images/frontdesk-officer.png" alt="Malens front-desk officer welcoming visitors">
+      <PageHero eyebrow="Appointments" title="Request an appointment." image="/images/frontdesk.jpg" alt="Black Malens front-desk professional assisting a caller">
         Tell us which service you need and how to reach you. Our team will contact you to arrange a branch and convenient time.
       </PageHero>
       <AppointmentForm />

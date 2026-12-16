@@ -367,4 +367,82 @@ function renderChat() {
   });
 }
 
-renderHeader(); renderFooter(); renderSocialLinks(); renderChat();
+function initHomeSlideshow() {
+  const carousel = document.getElementById("home-slideshow");
+  if (!carousel) return;
+
+  const slides = Array.from(carousel.querySelectorAll(".slideshow-slide"));
+  const dots = Array.from(carousel.querySelectorAll(".slideshow-dots button"));
+  const previous = carousel.querySelector("[data-slide-prev]");
+  const next = carousel.querySelector("[data-slide-next]");
+  const toggle = carousel.querySelector("[data-slide-toggle]");
+  if (slides.length < 2 || dots.length !== slides.length || !previous || !next || !toggle) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeIndex = 0;
+  let isPlaying = !reducedMotion.matches;
+  let isHovered = false;
+  let isFocused = false;
+  let timer;
+
+  function updateTimer() {
+    window.clearInterval(timer);
+    toggle.textContent = isPlaying ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", isPlaying ? "Pause slideshow" : "Play slideshow");
+    if (isPlaying && !isHovered && !isFocused && !reducedMotion.matches) {
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+    }
+  }
+
+  function showSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== activeIndex;
+      slide.setAttribute("aria-label", `Slide ${slideIndex + 1} of ${slides.length}`);
+    });
+    dots.forEach((dot, dotIndex) => {
+      if (dotIndex === activeIndex) {
+        dot.classList.add("active");
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.classList.remove("active");
+        dot.removeAttribute("aria-current");
+      }
+    });
+    updateTimer();
+  }
+
+  previous.addEventListener("click", () => showSlide(activeIndex - 1));
+  next.addEventListener("click", () => showSlide(activeIndex + 1));
+  toggle.addEventListener("click", () => {
+    isPlaying = !isPlaying;
+    updateTimer();
+  });
+  dots.forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
+  carousel.addEventListener("mouseenter", () => {
+    isHovered = true;
+    updateTimer();
+  });
+  carousel.addEventListener("mouseleave", () => {
+    isHovered = false;
+    updateTimer();
+  });
+  carousel.addEventListener("focusin", () => {
+    isFocused = true;
+    updateTimer();
+  });
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) {
+      isFocused = false;
+      updateTimer();
+    }
+  });
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) isPlaying = false;
+    updateTimer();
+  });
+
+  showSlide(0);
+}
+
+renderHeader(); renderFooter(); renderSocialLinks(); renderChat(); initHomeSlideshow();
