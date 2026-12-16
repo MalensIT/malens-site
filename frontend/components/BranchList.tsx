@@ -15,7 +15,7 @@ const branches = branchData as Branch[];
 
 export default function BranchList() {
   const [area, setArea] = useState("All");
-  const phoneLink = (phone: string) => `+234${phone.replace(/\\D/g, "").replace(/^0/, "")}`;
+  const phoneLink = (phone: string) => `+234${phone.replace(/\D/g, "").replace(/^0/, "")}`;
   const visibleBranches = branches.filter((branch) => area === "All" || branch.area === area);
 
   return (
