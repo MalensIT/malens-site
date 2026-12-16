@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ServicesPage } from "@/components/PublicPages";
+import { LocalServiceContent } from "@/components/LocalSearchContent";
 
 export const metadata: Metadata = {
   title: "Diagnostic Tests, Scans & Medical Services in Lagos",
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ServicesPage />;
+  return (
+    <>
+      <ServicesPage />
+      <LocalServiceContent />
+    </>
+  );
 }
