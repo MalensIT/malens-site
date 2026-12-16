@@ -181,7 +181,7 @@ export function ContactEnquiryForm() {
         </form>
       </div>
       <aside className="contact-info-card">
-        <span className="eyebrow">Get in touch</span><h2>We're just a call away.</h2>
+        <span className="eyebrow">Get in touch</span><h2>We are just a call away.</h2>
         <div className="contact-detail"><span>Call our team</span><a href="tel:+2348150802089">+234 815 080 2089</a><a href="tel:+2349167673101">+234 916 767 3101</a></div>
         <div className="contact-detail"><span>Email</span><a href="mailto:malensdiagnosticsolutions16@gmail.com">malensdiagnosticsolutions16@gmail.com</a></div>
         <div className="contact-detail"><span>Visit us</span><p>Six centres across Ikorodu and Lekki, Lagos.</p></div>

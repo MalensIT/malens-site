@@ -23,7 +23,7 @@ export function HomePage() {
           <div className="home-hero-copy">
             <span className="eyebrow">Expertise, service and accuracy</span>
             <h1>Clear answers.<span>Caring hands.</span></h1>
-            <p className="lead">Modern diagnostics, delivered with the warmth and attention your health deserves. We’re here for you and your family across Lagos.</p>
+            <p className="lead">Modern diagnostics, delivered with the warmth and attention your health deserves. We are here for you and your family across Lagos.</p>
             <div className="hero-actions">
               <Link className="btn btn-red" href="/appointment">Book an appointment <span aria-hidden="true">→</span></Link>
               <Link className="home-secondary-link" href="/services">Explore our services</Link>
@@ -240,7 +240,7 @@ export function HealthTipsPage() {
 export function ContactPage() {
   return (
     <main>
-      <PageHero eyebrow="Contact us" title="We're here to help." image="/images/frontdesk.jpg" alt="Black Malens front-desk professional assisting a caller">
+      <PageHero eyebrow="Contact us" title="We are here to help." image="/images/frontdesk.jpg" alt="Black Malens front-desk professional assisting a caller">
         Ask us about a test, screening package, or the Malens centre nearest to you. Our team will be glad to assist.
         <div className="contact-quick-links"><a className="btn btn-red" href="tel:+2348150802089">Call 0815 080 2089</a><a className="btn btn-ghost" href="tel:+2349167673101">Call 0916 767 3101</a><a className="btn btn-ghost" href="mailto:malensdiagnosticsolutions16@gmail.com">Email us</a></div>
       </PageHero>
