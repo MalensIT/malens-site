@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap");
 
 :root{
-  --navy:#29276C; --navy-d:#1b1a4a; --red:#E31E24; --red-d:#c0161c;
+  --navy:#29276C; --navy-d:#1b1a4a; --red:#C92A32; --red-d:#a91f26;
   --ink:#1c1b3a; --muted:#5d5c7a; --tint:#e9eaf7; --line:#d8d9eb; --white:#fff;
   --radius:18px; --shadow:0 18px 40px -20px rgba(41,39,108,.35);
 }
@@ -370,3 +370,68 @@ section{padding:80px 0}
   .home-service-grid{grid-template-columns:1fr}
   .home-service-card{min-height:190px}
 }
+
+/* Professional visual system: restrained surfaces, clear hierarchy, less decoration */
+body{font-family:"DM Sans",system-ui,sans-serif;background:#f7f8fa}
+h1,h2,h3,.brand,.brand-name,.foot-name,.home-service-card h3,.home-proof-item strong,
+.equipment-card figcaption strong,.service-detail-content h3,.page-head h1,.home-hero h1{
+  font-family:"Manrope","DM Sans",system-ui,sans-serif;
+  letter-spacing:-0.035em;
+}
+.btn{border-radius:6px;font-weight:700}
+.btn-red,.btn-navy{box-shadow:none}
+.site-header{background:#fff;box-shadow:0 1px 0 rgba(27,26,74,.09)}
+.nav{height:72px}
+.nav-links{gap:20px}
+.nav-links a{font-size:.92rem}
+.nav-links a::after{display:none}
+.nav-links a.active{color:var(--red)}
+.brand-name{font-size:1.08rem}
+.brand-name small{font-size:.55rem;letter-spacing:.04em}
+.home-hero,.page-head{background:var(--navy-d)}
+.home-hero::before,.page-head::before{display:none}
+.home-hero h1{font-size:clamp(3rem,5.8vw,4.8rem);font-weight:700;line-height:1.03}
+.home-hero h1 span{color:#f1b7ba}
+.home-hero .lead{color:#dfe1ee}
+.home-hero .eyebrow,.page-head .eyebrow{color:#f1b7ba}
+.home-hero .eyebrow::before,.page-head .eyebrow::before{display:none}
+.home-secondary-link{border-radius:6px;backdrop-filter:none}
+.home-hero-image{border:0;border-radius:8px;box-shadow:0 24px 60px rgba(12,12,40,.22)}
+.home-hero-image::after{display:none}
+.home-hero-image img{object-position:center 18%}
+.home-hero-card{bottom:-18px;left:-24px;border-radius:8px;box-shadow:0 14px 36px rgba(12,12,40,.18)}
+.home-hero-card-mark{border-radius:6px}
+.home-proof{background:#f7f8fa;padding-bottom:56px}
+.home-proof-grid{border-radius:8px;box-shadow:0 10px 28px rgba(27,26,74,.06)}
+.home-section-heading h2{letter-spacing:-.04em}
+.home-services{background:#fff}
+.home-services-link{border-radius:6px}
+.home-service-grid{gap:18px}
+.home-service-card{min-height:210px;border-radius:8px;background:#fff;box-shadow:0 8px 24px rgba(27,26,74,.055)}
+.home-service-card::before{left:26px;height:3px;border-radius:0}
+.home-service-category{border-radius:4px;background:#f1f2f7}
+.home-service-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(27,26,74,.10)}
+.home-service-card h3{font-size:1.12rem}
+.equipment-section,.service-list-section,.health-tips-section,.packages-section,.locations-section,
+.service-directory-section,.contact-section,.home-about{background:#f7f8fa}
+.equipment-card{border-radius:8px;box-shadow:0 10px 30px rgba(27,26,74,.12)}
+.equipment-card::after{background:linear-gradient(transparent 35%,rgba(18,18,48,.90))}
+.equipment-card:hover img{transform:none}
+.equipment-card figcaption strong{font-family:"Manrope","DM Sans",sans-serif}
+.about-img,.page-hero-visual,.billboard-photo{border-radius:8px}
+.about-img{box-shadow:0 14px 36px rgba(27,26,74,.12)}
+.page-head{background:var(--navy-d)}
+.page-hero-visual{border:0;box-shadow:0 24px 60px rgba(12,12,40,.22)}
+.page-hero-visual::after{display:none}
+.page-head h1{letter-spacing:-.045em}
+.card,.health-tip-card,.guide-card,.service-detail-card,.service-category,
+.contact-form-card,.contact-info-card,.guide-group-heading,.health-info-note,.cta{
+  border-radius:8px;
+  box-shadow:0 8px 24px rgba(27,26,74,.055);
+}
+.cta{background:var(--navy-d);box-shadow:none}
+.site-footer{background:#171642}
+.chat-panel{border-radius:10px}
+.chat-head{background:var(--navy-d)}
+.chat-fab{border-radius:50%;box-shadow:0 10px 24px rgba(201,42,50,.28)}
+.social-connect{border-radius:8px}
