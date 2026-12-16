@@ -9,6 +9,7 @@ type Branch = {
   address: string;
   phone: string;
   hours: string;
+  description: string;
 };
 
 const branches = branchData as Branch[];
@@ -31,6 +32,7 @@ export default function BranchList() {
           <article className="branch" key={branch.name}>
             <span className="tag area">{branch.area}</span><h3>{branch.name}</h3>
             <p className="addr">{branch.address}</p>
+            <p className="meta">{branch.description}</p>
             {branch.hours && <p className="meta">Hours: {branch.hours}</p>}
             {branch.phone && <p className="meta">Call: <a href={`tel:${phoneLink(branch.phone)}`}>{branch.phone}</a></p>}
             <div className="actions">
