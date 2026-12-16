@@ -162,6 +162,19 @@ export function ServicesPage() {
         </div>
         <p className="service-availability-note">Service availability may vary by centre. Contact our team or view our locations for more information.</p>
       </div></section>
+      <section className="service-list-section" aria-labelledby="local-services-heading"><div className="container">
+        <span className="eyebrow">Popular diagnostic services</span><h2 id="local-services-heading">Tests and scans at Malens in Lagos</h2>
+        <p className="lead">Explore some of the diagnostic services listed in our catalogue. Service availability can differ by centre, so contact our team before visiting.</p>
+        <div className="guide-grid">
+          <article className="guide-card"><h3>Ultrasound scans</h3><p>Malens lists abdominal and pelvic ultrasound, obstetric scans, breast and thyroid scans, transvaginal scans and other ultrasound examinations. Your clinician can advise which scan is appropriate and whether preparation is needed.</p></article>
+          <article className="guide-card"><h3>CT and MRI scans</h3><p>Our catalogue includes CT and MRI examinations for different parts of the body, including the brain, chest, spine and abdomen. The requested scan should be guided by a qualified healthcare professional.</p></article>
+          <article className="guide-card"><h3>Digital X-ray and mammography</h3><p>Listed X-ray examinations include chest, spine, limb and joint imaging, as well as mammography. Tell the imaging team if you may be pregnant before an X-ray examination.</p></article>
+          <article className="guide-card"><h3>Cardiac investigations</h3><p>Services listed include resting and stress ECG, echocardiography and 24-hour Holter monitoring. A clinician can help determine which heart test is suitable for your concern.</p></article>
+          <article className="guide-card"><h3>Laboratory tests</h3><p>The laboratory catalogue includes blood counts, malaria testing, glucose testing, lipid profiles, liver and renal function tests, microbiology and other investigations.</p></article>
+          <article className="guide-card"><h3>Endoscopy</h3><p>Listed procedures include upper gastrointestinal endoscopy (gastroscopy), lower gastrointestinal endoscopy (colonoscopy) and proctosigmoidoscopy. Ask the team about referral, preparation and appointment requirements.</p></article>
+        </div>
+        <p className="service-availability-note">For directions and branch details, visit our <Link className="text-link" href="/locations">Malens locations page</Link>.</p>
+      </div></section>
       <section className="service-directory-section" id="service-catalog"><div className="container">
         <span className="eyebrow">Complete catalogue</span><h2>Browse tests, scans and procedures</h2>
         <p className="lead">Browse the service list provided by Malens, grouped by department.</p>
