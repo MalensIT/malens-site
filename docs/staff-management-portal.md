@@ -76,7 +76,10 @@ These routes are private application areas and must not be added to public sitem
 ## Security and reliability requirements
 
 - Separate staff and HR roles; do not reuse the existing public-site admin session.
-- Passwords stored using a modern password hash (Argon2id or bcrypt with an appropriate work factor).
+- Passwords are stored as salted scrypt hashes; plaintext passwords are never stored.
+- HR account bootstrap uses `HR_EMAIL` (defaults to malensmedia@gmail.com) and `HR_PASSWORD` deployment environment variables. `HR_PASSWORD` must be a strong secret and must never be committed to the repository.
+- Login attempts are rate-limited to five failures per 15-minute window per client IP and portal role.
+- HR and staff sessions use separate, hashed server-side session tokens and separate HttpOnly, SameSite=Strict cookies.
 - Secure, HttpOnly, SameSite cookies; Secure in production; CSRF protection for state-changing requests.
 - Rate-limit login and invitation activation attempts.
 - Enforce role and record ownership on the server for every protected endpoint.
@@ -96,12 +99,12 @@ Extend the existing Next.js frontend and FastAPI backend with PostgreSQL as the 
 - Whether breaks are tracked.
 - Weekend/public-holiday rules.
 - Whether HR wants daily exports generated manually or automatically.
-- SMTP or transactional-email provider credentials and domain authentication must be configured securely in deployment environment variables before invitations can actually be delivered.
+- SMTP sender credentials are configured as Preview environment variables for the feature branch, but invitation delivery is not implemented or tested yet. Email delivery must be tested before staff invitations are used.
 
 ## Delivery stages
 
 1. Confirm attendance policies and invitation delivery.
-2. Implement database tables and secure staff/HR authentication.
+2. Implement database tables and secure staff/HR authentication. (Initial schema, login/session endpoints, and sign-in pages are now on the feature branch.)
 3. Implement invitation and account activation.
 4. Implement staff dashboard and branch-based clock-in/out.
 5. Implement HR dashboard, requests, corrections, and audit history.
