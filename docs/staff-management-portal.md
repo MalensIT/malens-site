@@ -95,7 +95,7 @@ Extend the existing Next.js frontend and FastAPI backend with PostgreSQL as the 
 - Whether breaks are tracked.
 - Weekend/public-holiday rules.
 - Whether HR wants daily exports generated manually or automatically, and at what time.
-- Invitation sender/from address: malensmedcarehr@gmail.com (confirmed). SMTP or transactional-email provider credentials and domain authentication still need to be configured securely in deployment environment variables before invitations can actually be delivered.
+- Invitation sender/from address: malensmedia@gmail.com (confirmed). SMTP or transactional-email provider credentials and domain authentication still need to be configured securely in deployment environment variables before invitations can actually be delivered.
 
 ## Delivery stages
 
