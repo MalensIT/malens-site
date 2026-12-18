@@ -1,10 +1,13 @@
 import hashlib
 import hmac
 import os
+import re
+import smtplib
 import secrets
 import sqlite3
 import time
 from contextlib import closing
+from email.message import EmailMessage
 from pathlib import Path
 from typing import Any
 
@@ -268,3 +271,171 @@ def staff_session(request: Request, response: Response):
 @router.post("/api/staff/logout")
 def staff_logout(request: Request, response: Response):
     return logout_for_role(request, response, "staff")
+
+
+class InviteStaffInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: str = Field(min_length=5, max_length=254)
+    full_name: str = Field(min_length=2, max_length=120)
+    staff_id: str = Field(default="", max_length=40)
+    department: str = Field(default="", max_length=80)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_invite_email(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", normalized):
+            raise ValueError("Enter a valid email address.")
+        return normalized
+
+    @field_validator("full_name", "staff_id", "department")
+    @classmethod
+    def trim_invite_fields(cls, value: str) -> str:
+        return value.strip()
+
+
+class ActivateStaffInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(min_length=32, max_length=200)
+    password: str = Field(min_length=12, max_length=256)
+
+
+def send_staff_invitation(email: str, full_name: str, invite_url: str) -> None:
+    host = os.getenv("SMTP_HOST", "")
+    port = int(os.getenv("SMTP_PORT", "587"))
+    username = os.getenv("SMTP_USERNAME", "")
+    password = os.getenv("SMTP_PASSWORD", "")
+    sender = os.getenv("SMTP_FROM_EMAIL", username)
+    if not all((host, username, password, sender)):
+        raise RuntimeError("Invitation email is not configured.")
+    message = EmailMessage()
+    message["Subject"] = "Your Malens Staff Portal invitation"
+    message["From"] = sender
+    message["To"] = email
+    message.set_content(
+        f"Hello {full_name},\\n\\n"
+        "You have been invited to activate your Malens Staff Portal account. "
+        "Use the secure, single-use link below within 48 hours:\\n\\n"
+        f"{invite_url}\\n\\n"
+        "If you were not expecting this invitation, please contact Malens HR."
+    )
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, timeout=20) as server:
+            server.login(username, password)
+            server.send_message(message)
+    else:
+        with smtplib.SMTP(host, port, timeout=20) as server:
+            server.ehlo()
+            server.starttls()
+            server.ehlo()
+            server.login(username, password)
+            server.send_message(message)
+
+
+@router.post("/api/hr/invitations", status_code=201)
+def create_staff_invitation(data: InviteStaffInput, request: Request):
+    hr_user = require_role(request, "hr")
+    now = time.time()
+    from datetime import datetime, timezone
+    with closing(connect()) as connection:
+        existing = connection.execute(
+            f"SELECT id FROM portal_users WHERE email = {PLACEHOLDER}", [data.email]
+        ).fetchone()
+        if existing:
+            raise HTTPException(status_code=409, detail="An account already exists for this email address.")
+        pending = connection.execute(
+            f"""SELECT id FROM portal_invitations WHERE email = {PLACEHOLDER}
+            AND used_at IS NULL AND revoked_at IS NULL AND expires_at > {PLACEHOLDER}""",
+            [data.email, now],
+        ).fetchone()
+        if pending:
+            raise HTTPException(status_code=409, detail="An active invitation already exists for this email.")
+        raw_token = secrets.token_urlsafe(36)
+        token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+        created_at = datetime.now(timezone.utc).isoformat()
+        expires_at = now + 48 * 60 * 60
+        with connection:
+            connection.execute(
+                f"""INSERT INTO portal_invitations
+                (email, full_name, staff_id, department, token_hash, expires_at, created_at)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER},
+                {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                [data.email, data.full_name, data.staff_id, data.department, token_hash, expires_at, created_at],
+            )
+            connection.execute(
+                f"""INSERT INTO portal_audit_log (actor_user_id, action, details, created_at)
+                VALUES ({PLACEHOLDER}, 'staff_invitation_created', {PLACEHOLDER}, {PLACEHOLDER})""",
+                [hr_user["id"], data.email, created_at],
+            )
+    base_url = os.getenv("PORTAL_BASE_URL", "").strip().rstrip("/")
+    if not base_url and os.getenv("VERCEL_URL"):
+        base_url = "https://" + os.getenv("VERCEL_URL", "").strip()
+    if not base_url:
+        base_url = "https://malens-site.vercel.app"
+    invite_url = base_url + "/staff/activate?token=" + raw_token
+    try:
+        send_staff_invitation(data.email, data.full_name, invite_url)
+    except Exception:
+        with closing(connect()) as connection:
+            with connection:
+                connection.execute(
+                    f"UPDATE portal_invitations SET revoked_at = {PLACEHOLDER} WHERE token_hash = {PLACEHOLDER}",
+                    [datetime.now(timezone.utc).isoformat(), token_hash],
+                )
+        raise HTTPException(status_code=503, detail="The invitation could not be emailed. Check the email configuration and try again.")
+    return {"status": "invitation_sent", "email": data.email, "expires_in_hours": 48}
+
+
+@router.get("/api/staff/activate/validate")
+def validate_staff_invitation(token: str):
+    if len(token) < 32 or len(token) > 200:
+        return {"valid": False}
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    with closing(connect()) as connection:
+        row = connection.execute(
+            f"""SELECT email, full_name FROM portal_invitations
+            WHERE token_hash = {PLACEHOLDER} AND used_at IS NULL AND revoked_at IS NULL
+            AND expires_at > {PLACEHOLDER}""",
+            [token_hash, time.time()],
+        ).fetchone()
+    if not row:
+        return {"valid": False}
+    return {"valid": True, "email": row["email"], "full_name": row["full_name"]}
+
+
+@router.post("/api/staff/activate")
+def activate_staff_account(data: ActivateStaffInput):
+    token_hash = hashlib.sha256(data.token.encode()).hexdigest()
+    now = time.time()
+    from datetime import datetime, timezone
+    timestamp = datetime.now(timezone.utc).isoformat()
+    lock = " FOR UPDATE" if USE_POSTGRES else ""
+    with closing(connect()) as connection:
+        with connection:
+            invitation = connection.execute(
+                f"""SELECT id, email, full_name, staff_id, department FROM portal_invitations
+                WHERE token_hash = {PLACEHOLDER} AND used_at IS NULL AND revoked_at IS NULL
+                AND expires_at > {PLACEHOLDER}{lock}""",
+                [token_hash, now],
+            ).fetchone()
+            if not invitation:
+                raise HTTPException(status_code=400, detail="This invitation is invalid, expired, or already used.")
+            connection.execute(
+                f"""INSERT INTO portal_users
+                (email, full_name, password_hash, role, is_active, staff_id, department, created_at)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, 'staff', 1, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                [invitation["email"], invitation["full_name"], password_hash(data.password),
+                 invitation["staff_id"], invitation["department"], timestamp],
+            )
+            updated = connection.execute(
+                f"UPDATE portal_invitations SET used_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER} AND used_at IS NULL",
+                [timestamp, invitation["id"]],
+            )
+            if updated.rowcount != 1:
+                raise HTTPException(status_code=409, detail="This invitation has already been used.")
+            connection.execute(
+                f"""INSERT INTO portal_audit_log (action, details, created_at)
+                VALUES ('staff_account_activated', {PLACEHOLDER}, {PLACEHOLDER})""",
+                [invitation["email"], timestamp],
+            )
+    return {"status": "activated"}
