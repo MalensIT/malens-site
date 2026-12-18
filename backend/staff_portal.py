@@ -258,7 +258,14 @@ def logout_for_role(request: Request, response: Response, role: str) -> dict[str
 
 @router.post("/api/hr/login")
 def hr_login(data: LoginInput, request: Request, response: Response):
-    return login_for_role(data, "hr", request, response)
+    try:
+        return login_for_role(data, "hr", request, response)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        # Emit a compact diagnostic marker so preview logs expose the failure class.
+        print(f"HR_LOGIN_DIAGNOSTIC exception_type={type(exc).__name__}")
+        raise
 
 
 @router.get("/api/hr/session")
