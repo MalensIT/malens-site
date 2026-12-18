@@ -1,0 +1,90 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Role = "staff" | "hr";
+type PortalUser = { id: number; email: string; full_name: string; role: Role; staff_id?: string | null; department?: string | null };
+
+export default function PortalHome({ role }: { role: Role }) {
+  const [user, setUser] = useState<PortalUser | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/${role}/session`, { credentials: "same-origin", cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Unable to verify your session.");
+        return response.json();
+      })
+      .then((data) => {
+        if (!active) return;
+        if (!data.authenticated) {
+          window.location.replace(`/${role}/login`);
+          return;
+        }
+        setUser(data.user);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) {
+          setError("We could not verify your session. Please sign in again.");
+          setLoading(false);
+        }
+      });
+    return () => { active = false; };
+  }, [role]);
+
+  async function signOut() {
+    await fetch(`/api/${role}/logout`, { method: "POST", credentials: "same-origin" });
+    window.location.replace(`/${role}/login`);
+  }
+
+  const isHr = role === "hr";
+  return (
+    <main className="portal-home">
+      <header className="portal-home-header">
+        <a href="/" className="portal-home-brand"><span>M</span><strong>MALENS</strong></a>
+        <button onClick={signOut}>Sign out</button>
+      </header>
+      <section className="portal-home-content">
+        {loading ? <p>Checking your secure session…</p> : error ? <p role="alert">{error}</p> : (
+          <>
+            <p className="portal-home-kicker">{isHr ? "HUMAN RESOURCES" : "STAFF WORKSPACE"}</p>
+            <h1>Welcome{user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}.</h1>
+            <p className="portal-home-description">
+              {isHr
+                ? "Your HR account is authenticated. The staff management workspace is being built in stages."
+                : "Your staff account is authenticated. Your attendance and HR communication tools will appear here as they are completed."}
+            </p>
+            <div className="portal-home-panel">
+              <h2>{isHr ? "Next features being added" : "Your workspace"}</h2>
+              <ul>
+                {(isHr
+                  ? ["Invite and manage staff accounts", "Review attendance by branch and employee", "Respond to staff messages and requests", "Export daily attendance reports"]
+                  : ["Clock in and select your work branch", "Clock out and review your attendance history", "Send official messages and requests to HR"]
+                ).map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              {user?.email && <p className="portal-home-account">Signed in as {user.email}</p>}
+            </div>
+          </>
+        )}
+      </section>
+      <style jsx>{`
+        .portal-home{min-height:100vh;background:#f4f6fa;color:#152b47}
+        .portal-home-header{height:76px;padding:0 clamp(22px,6vw,88px);background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between}
+        .portal-home-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#173b65;letter-spacing:2px}
+        .portal-home-brand span{display:grid;place-items:center;width:36px;height:36px;background:#173b65;color:#fff;border-radius:9px;font-size:20px;font-weight:800}
+        .portal-home-header button{border:1px solid #d5deea;background:white;color:#29415e;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer}
+        .portal-home-content{max-width:850px;margin:0 auto;padding:76px 24px}
+        .portal-home-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#bf3e4a}
+        h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.5px;margin:10px 0}
+        .portal-home-description{color:#65758a;line-height:1.7;max-width:650px}
+        .portal-home-panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:28px;margin-top:36px;box-shadow:0 12px 35px #152b4709}
+        .portal-home-panel h2{font-size:17px;margin:0 0 18px}
+        .portal-home-panel ul{padding-left:20px;color:#52647a;line-height:2}
+        .portal-home-account{border-top:1px solid #edf0f4;padding-top:16px;margin:20px 0 0;color:#8390a1;font-size:12px}
+      `}</style>
+    </main>
+  );
+}
