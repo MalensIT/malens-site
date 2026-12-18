@@ -68,20 +68,20 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         </div>
       </aside>
       <style jsx>{`
-        .portal-shell{min-height:100vh;display:grid;grid-template-columns:minmax(360px, .9fr) 1.1fr;background:#f4f6fa;color:#15243b}
+        .portal-shell{min-height:100vh;display:grid;grid-template-columns:minmax(360px, .9fr) 1.1fr;background:#f5f6fb;color:#1c1b3a}
         .portal-login-card{width:min(100%,490px);margin:auto;padding:64px 56px}
-        .portal-brand{display:flex;align-items:center;gap:12px;color:#122b50;text-decoration:none;margin-bottom:68px}
-        .portal-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#12345b;color:white;font-size:25px;font-weight:800}
+        .portal-brand{display:flex;align-items:center;gap:12px;color:#29276C;text-decoration:none;margin-bottom:68px}
+        .portal-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#29276C;color:white;font-size:25px;font-weight:800}
         .portal-brand strong{display:block;letter-spacing:2px;font-size:17px}
-        .portal-brand small{display:block;font-size:8px;letter-spacing:1.15px;margin-top:3px;color:#64748b}
-        .portal-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#c43b46;margin-bottom:12px}
-        h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;color:#142b49}
-        .portal-intro{font-size:14px;line-height:1.7;color:#64748b;margin:0 0 32px}
+        .portal-brand small{display:block;font-size:8px;letter-spacing:1.15px;margin-top:3px;color:#5d5c7a}
+        .portal-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#C92A32;margin-bottom:12px}
+        h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;color:#29276C}
+        .portal-intro{font-size:14px;line-height:1.7;color:#5d5c7a;margin:0 0 32px}
         .portal-form{display:grid;gap:10px}
-        .portal-form label{font-size:12px;font-weight:700;color:#263b56;margin-top:8px}
-        .portal-form input{width:100%;height:48px;border:1px solid #d8e0eb;border-radius:8px;background:white;padding:0 14px;font:inherit;color:#142b49;outline:none}
-        .portal-form input:focus{border-color:#285b91;box-shadow:0 0 0 3px #285b9118}
-        .portal-form button{height:49px;border:0;border-radius:8px;background:#173b65;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
+        .portal-form label{font-size:12px;font-weight:700;color:#29276C;margin-top:8px}
+        .portal-form input{width:100%;height:48px;border:1px solid #d8e0eb;border-radius:8px;background:white;padding:0 14px;font:inherit;color:#1c1b3a;outline:none}
+        .portal-form input:focus{border-color:#29276C;box-shadow:0 0 0 3px #29276C18}
+        .portal-form button{height:49px;border:0;border-radius:8px;background:#29276C;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
         .portal-form button:disabled{opacity:.65;cursor:wait}
         .portal-error{color:#b42332;font-size:12px;margin:5px 0}
         .portal-help{font-size:11px;line-height:1.6;color:#7b8798;margin-top:24px}
@@ -91,9 +91,9 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         .portal-side-panel:before,.portal-side-panel:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:620px;height:620px;right:-170px;top:-160px}
         .portal-side-panel:after{width:420px;height:420px;right:-70px;top:-60px}
         .portal-side-content{position:relative;max-width:500px;color:white}
-        .portal-side-content span{font-size:10px;letter-spacing:3px;color:#e6a2a7;font-weight:700}
-        .portal-side-content h2{font-size:clamp(36px,4vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0}
-        .portal-side-content p{max-width:400px;color:#d2dce8;font-size:15px;line-height:1.8}
+        .portal-side-content span{font-size:10px;letter-spacing:3px;color:#ff8588;font-weight:700}
+        .portal-side-content h2{font-size:clamp(36px,4vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0;color:#fff}
+        .portal-side-content p{max-width:400px;color:#e1e2f5;font-size:15px;line-height:1.8}
         @media(max-width:850px){.portal-shell{grid-template-columns:1fr}.portal-side-panel{display:none}.portal-login-card{padding:44px 28px}.portal-brand{margin-bottom:58px}}
       `}</style>
     </main>
