@@ -502,3 +502,52 @@ def activate_staff_account(data: ActivateStaffInput, request: Request):
                 [invitation["email"], timestamp],
             )
     return {"status": "activated"}
+
+
+class StaffStatusInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    is_active: bool
+
+
+@router.get("/api/hr/staff")
+def list_portal_staff(request: Request, response: Response):
+    require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        rows = connection.execute(
+            """SELECT id, email, full_name, staff_id, department, is_active, created_at, last_login_at
+            FROM portal_users WHERE role = 'staff' ORDER BY full_name ASC"""
+        ).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
+@router.post("/api/hr/staff/{staff_user_id}/status")
+def update_portal_staff_status(staff_user_id: int, data: StaffStatusInput, request: Request):
+    enforce_same_origin(request)
+    hr_user = require_role(request, "hr")
+    from datetime import datetime, timezone
+    timestamp = datetime.now(timezone.utc).isoformat()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            target = connection.execute(
+                f"SELECT id, email, is_active FROM portal_users WHERE id = {PLACEHOLDER} AND role = 'staff'",
+                [staff_user_id],
+            ).fetchone()
+            if not target:
+                raise HTTPException(status_code=404, detail="Staff account not found.")
+            connection.execute(
+                f"UPDATE portal_users SET is_active = {PLACEHOLDER} WHERE id = {PLACEHOLDER} AND role = 'staff'",
+                [1 if data.is_active else 0, staff_user_id],
+            )
+            if not data.is_active:
+                connection.execute(
+                    f"DELETE FROM portal_sessions WHERE user_id = {PLACEHOLDER} AND role = 'staff'",
+                    [staff_user_id],
+                )
+            connection.execute(
+                f"""INSERT INTO portal_audit_log (actor_user_id, action, target_user_id, details, created_at)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                [hr_user["id"], "staff_account_activated" if data.is_active else "staff_account_deactivated",
+                 staff_user_id, target["email"], timestamp],
+            )
+    return {"status": "updated", "is_active": data.is_active}
