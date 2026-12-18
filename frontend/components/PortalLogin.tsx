@@ -8,6 +8,7 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
   const isHr = role === "hr";
   const [email, setEmail] = useState(isHr ? "malensmedia@gmail.com" : "");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -50,8 +51,14 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
           <input id={`${role}-email`} type="email" autoComplete="username" required
             value={email} onChange={(event) => setEmail(event.target.value)} />
           <label htmlFor={`${role}-password`}>Password</label>
-          <input id={`${role}-password`} type="password" autoComplete="current-password" required
-            value={password} onChange={(event) => setPassword(event.target.value)} />
+          <div className="portal-password-wrap">
+            <input id={`${role}-password`} type={showPassword ? "text" : "password"} autoComplete="current-password" required
+              value={password} onChange={(event) => setPassword(event.target.value)} />
+            <button className="portal-password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
           {error && <p className="portal-error" role="alert">{error}</p>}
           <button type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in securely"}</button>
         </form>
@@ -81,6 +88,10 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         .portal-form label{font-size:12px;font-weight:700;color:#29276C;margin-top:8px}
         .portal-form input{width:100%;height:48px;border:1px solid #d8e0eb;border-radius:8px;background:white;padding:0 14px;font:inherit;color:#1c1b3a;outline:none}
         .portal-form input:focus{border-color:#29276C;box-shadow:0 0 0 3px #29276C18}
+        .portal-password-wrap{position:relative}
+        .portal-password-wrap input{padding-right:72px}
+        .portal-form .portal-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:auto;margin:0;padding:6px 4px;background:transparent;color:#29276C;font-size:12px;font-weight:700;border:0;cursor:pointer}
+        .portal-form .portal-password-toggle:hover{text-decoration:underline}
         .portal-form button{height:49px;border:0;border-radius:8px;background:#29276C;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
         .portal-form button:disabled{opacity:.65;cursor:wait}
         .portal-error{color:#b42332;font-size:12px;margin:5px 0}
