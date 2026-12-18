@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import StaffAttendancePanel from "@/components/StaffAttendancePanel";
 
 type Role = "staff" | "hr";
 type PortalUser = { id: number; email: string; full_name: string; role: Role; staff_id?: string | null; department?: string | null };
@@ -54,20 +55,16 @@ export default function PortalHome({ role }: { role: Role }) {
             <h1>Welcome{user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}.</h1>
             <p className="portal-home-description">
               {isHr
-                ? "Your HR account is authenticated. The staff management workspace is being built in stages."
-                : "Your staff account is authenticated. Your attendance and HR communication tools will appear here as they are completed."}
+                ? "Your HR workspace for staff access and workforce attendance."
+                : "Your private staff workspace for daily attendance and HR communication."}
             </p>
-            {isHr && <a className="portal-home-action" href="/hr/staff">Manage staff and send invitations →</a>}
-            <div className="portal-home-panel">
-              <h2>{isHr ? "Next features being added" : "Your workspace"}</h2>
-              <ul>
-                {(isHr
-                  ? ["Invite and manage staff accounts", "Review attendance by branch and employee", "Respond to staff messages and requests", "Export daily attendance reports"]
-                  : ["Clock in and select your work branch", "Clock out and review your attendance history", "Send official messages and requests to HR"]
-                ).map((item) => <li key={item}>{item}</li>)}
-              </ul>
+            {isHr && <div className="portal-home-links"><a className="portal-home-action" href="/hr/staff">Manage staff and send invitations →</a><a className="portal-home-action secondary" href="/hr/attendance">View attendance →</a></div>}
+            {isHr ? <div className="portal-home-panel">
+              <h2>HR workspace</h2>
+              <ul><li>Invite and manage staff accounts</li><li>Review attendance by branch and employee</li><li>Identify missing clock-outs</li><li>Export attendance records for Excel</li></ul>
               {user?.email && <p className="portal-home-account">Signed in as {user.email}</p>}
-            </div>
+            </div> : <StaffAttendancePanel />}
+            {isHr && <p className="portal-home-account">Signed in as {user?.email}</p>}
           </>
         )}
       </section>
@@ -84,7 +81,7 @@ export default function PortalHome({ role }: { role: Role }) {
         .portal-home-panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:28px;margin-top:36px;box-shadow:0 12px 35px #152b4709}
         .portal-home-panel h2{font-size:17px;margin:0 0 18px}
         .portal-home-panel ul{padding-left:20px;color:#52647a;line-height:2}
-        .portal-home-action{display:inline-flex;margin-top:18px;padding:12px 16px;background:#173b65;color:#fff;text-decoration:none;border-radius:7px;font-size:12px;font-weight:700}
+        .portal-home-links{display:flex;gap:10px;flex-wrap:wrap}.portal-home-action.secondary{background:#fff;color:#173b65;border:1px solid #d5deea}.portal-home-action{display:inline-flex;margin-top:18px;padding:12px 16px;background:#173b65;color:#fff;text-decoration:none;border-radius:7px;font-size:12px;font-weight:700}
         .portal-home-account{border-top:1px solid #edf0f4;padding-top:16px;margin:20px 0 0;color:#8390a1;font-size:12px}
       `}</style>
     </main>
