@@ -284,7 +284,7 @@ class InviteStaffInput(BaseModel):
     @classmethod
     def normalize_invite_email(cls, value: str) -> str:
         normalized = value.strip().lower()
-        if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", normalized):
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", normalized):
             raise ValueError("Enter a valid email address.")
         return normalized
 
@@ -313,10 +313,10 @@ def send_staff_invitation(email: str, full_name: str, invite_url: str) -> None:
     message["From"] = sender
     message["To"] = email
     message.set_content(
-        f"Hello {full_name},\\n\\n"
+        f"Hello {full_name},\n\n"
         "You have been invited to activate your Malens Staff Portal account. "
-        "Use the secure, single-use link below within 48 hours:\\n\\n"
-        f"{invite_url}\\n\\n"
+        "Use the secure, single-use link below within 48 hours:\n\n"
+        f"{invite_url}\n\n"
         "If you were not expecting this invitation, please contact Malens HR."
     )
     if port == 465:
