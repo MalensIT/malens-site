@@ -96,23 +96,23 @@ def initialize_staff_portal() -> None:
             failed_attempts INTEGER NOT NULL
         )""",
         """CREATE TABLE IF NOT EXISTS portal_invitations (
-            id BIGINT PRIMARY KEY, email TEXT NOT NULL, full_name TEXT NOT NULL,
+            id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, full_name TEXT NOT NULL,
             staff_id TEXT, department TEXT, token_hash TEXT NOT NULL UNIQUE,
             expires_at DOUBLE PRECISION NOT NULL, created_at TEXT NOT NULL,
             used_at TEXT, revoked_at TEXT
         )""",
         """CREATE TABLE IF NOT EXISTS portal_audit_log (
-            id BIGINT PRIMARY KEY, actor_user_id BIGINT, action TEXT NOT NULL,
+            id BIGSERIAL PRIMARY KEY, actor_user_id BIGINT, action TEXT NOT NULL,
             target_user_id BIGINT, details TEXT NOT NULL, created_at TEXT NOT NULL
         )""",
     ]
     if not USE_POSTGRES:
-        statements[3] = """CREATE TABLE IF NOT EXISTS portal_invitations (
+        statements[4] = """CREATE TABLE IF NOT EXISTS portal_invitations (
             id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, full_name TEXT NOT NULL,
             staff_id TEXT, department TEXT, token_hash TEXT NOT NULL UNIQUE,
             expires_at DOUBLE PRECISION NOT NULL, created_at TEXT NOT NULL, used_at TEXT, revoked_at TEXT
         )"""
-        statements[4] = """CREATE TABLE IF NOT EXISTS portal_audit_log (
+        statements[5] = """CREATE TABLE IF NOT EXISTS portal_audit_log (
             id INTEGER PRIMARY KEY AUTOINCREMENT, actor_user_id INTEGER, action TEXT NOT NULL,
             target_user_id INTEGER, details TEXT NOT NULL, created_at TEXT NOT NULL
         )"""
