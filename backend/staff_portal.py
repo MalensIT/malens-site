@@ -53,13 +53,17 @@ def transaction(connection):
         with connection.transaction():
             yield
     else:
-        with transaction(connection):
+        # sqlite connection context commits/rolls back but leaves it open.
+        with connection:
             yield
 
 
 def connect():
     if USE_POSTGRES:
-        return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+        # Explicit transaction blocks below must commit independently; otherwise
+        # psycopg's implicit outer transaction can roll back the saved session
+        # when the connection closes after login.
+        return psycopg.connect(DATABASE_URL, row_factory=dict_row, autocommit=True)
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(DB_PATH, timeout=10)
     connection.row_factory = sqlite3.Row
