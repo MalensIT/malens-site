@@ -57,6 +57,7 @@ export default function PortalHome({ role }: { role: Role }) {
                 ? "Your HR account is authenticated. The staff management workspace is being built in stages."
                 : "Your staff account is authenticated. Your attendance and HR communication tools will appear here as they are completed."}
             </p>
+            {isHr && <a className="portal-home-action" href="/hr/staff">Manage staff and send invitations →</a>}
             <div className="portal-home-panel">
               <h2>{isHr ? "Next features being added" : "Your workspace"}</h2>
               <ul>
@@ -83,6 +84,7 @@ export default function PortalHome({ role }: { role: Role }) {
         .portal-home-panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:28px;margin-top:36px;box-shadow:0 12px 35px #152b4709}
         .portal-home-panel h2{font-size:17px;margin:0 0 18px}
         .portal-home-panel ul{padding-left:20px;color:#52647a;line-height:2}
+        .portal-home-action{display:inline-flex;margin-top:18px;padding:12px 16px;background:#173b65;color:#fff;text-decoration:none;border-radius:7px;font-size:12px;font-weight:700}
         .portal-home-account{border-top:1px solid #edf0f4;padding-top:16px;margin:20px 0 0;color:#8390a1;font-size:12px}
       `}</style>
     </main>
