@@ -332,6 +332,18 @@ def send_staff_invitation(email: str, full_name: str, invite_url: str) -> None:
             server.send_message(message)
 
 
+
+@router.get("/api/hr/invitations")
+def list_staff_invitations(request: Request):
+    require_role(request, "hr")
+    with closing(connect()) as connection:
+        rows = connection.execute(
+            """SELECT id, email, full_name, staff_id, department, created_at, expires_at, used_at, revoked_at
+            FROM portal_invitations ORDER BY created_at DESC LIMIT 100"""
+        ).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
 @router.post("/api/hr/invitations", status_code=201)
 def create_staff_invitation(data: InviteStaffInput, request: Request):
     hr_user = require_role(request, "hr")
