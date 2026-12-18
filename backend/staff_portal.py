@@ -682,12 +682,19 @@ def hr_attendance(
     response.headers["Cache-Control"] = "no-store"
     clauses = []
     params: list[Any] = []
-    if date_from:
-        clauses.append(f"a.clock_in_at >= {PLACEHOLDER}")
-        params.append(date_from + "T00:00:00")
-    if date_to:
-        clauses.append(f"a.clock_in_at < {PLACEHOLDER}")
-        params.append(date_to + "T23:59:59.999999")
+    from datetime import date as date_type, datetime, time as time_type, timedelta, timezone
+    wat = timezone(timedelta(hours=1))
+    try:
+        if date_from:
+            start_local = datetime.combine(date_type.fromisoformat(date_from), time_type.min, tzinfo=wat)
+            clauses.append(f"a.clock_in_at >= {PLACEHOLDER}")
+            params.append(start_local.astimezone(timezone.utc).isoformat())
+        if date_to:
+            end_local = datetime.combine(date_type.fromisoformat(date_to) + timedelta(days=1), time_type.min, tzinfo=wat)
+            clauses.append(f"a.clock_in_at < {PLACEHOLDER}")
+            params.append(end_local.astimezone(timezone.utc).isoformat())
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Enter a valid attendance date filter.")
     if branch and branch in MALENS_BRANCHES:
         clauses.append(f"a.branch = {PLACEHOLDER}")
         params.append(branch)
