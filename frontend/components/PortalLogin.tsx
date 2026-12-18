@@ -23,8 +23,19 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         credentials: "same-origin",
         body: JSON.stringify({ email, password }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Unable to sign in. Please try again.");
+      const responseText = await response.text();
+      let result: { detail?: string; status?: string } = {};
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        result = {};
+      }
+      if (!response.ok) {
+        const message = result.detail || (response.status >= 500
+          ? "The portal server encountered a problem. Please try again shortly."
+          : "Unable to sign in. Please check your details and try again.");
+        throw new Error(message);
+      }
       window.location.assign(isHr ? "/hr/dashboard" : "/staff/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "A connection error occurred.");
