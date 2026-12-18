@@ -142,6 +142,18 @@ def initialize_staff_portal() -> None:
         with transaction(connection):
             for statement in statements:
                 connection.execute(statement)
+            connection.execute("""CREATE TABLE IF NOT EXISTS portal_attendance (
+                id BIGSERIAL PRIMARY KEY,
+                user_id BIGINT NOT NULL,
+                branch TEXT NOT NULL,
+                clock_in_at TEXT NOT NULL,
+                clock_out_at TEXT,
+                status TEXT NOT NULL DEFAULT 'present',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )""")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_attendance_user_date ON portal_attendance (user_id, clock_in_at)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_attendance_branch_date ON portal_attendance (branch, clock_in_at)")
             hr_email = os.getenv("HR_EMAIL", "malensmedia@gmail.com").strip().lower()
             hr_password = os.getenv("HR_PASSWORD", "")
             if hr_password:
@@ -551,3 +563,144 @@ def update_portal_staff_status(staff_user_id: int, data: StaffStatusInput, reque
                  staff_user_id, target["email"], timestamp],
             )
     return {"status": "updated", "is_active": data.is_active}
+
+
+
+# Attendance management -------------------------------------------------------
+
+MALENS_BRANCHES = ("Ijede", "Library", "Ebute", "Agric", "Odogunyan", "Lekki")
+
+
+class ClockInInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    branch: str = Field(min_length=2, max_length=40)
+
+    @field_validator("branch")
+    @classmethod
+    def validate_branch(cls, value: str) -> str:
+        value = value.strip()
+        if value not in MALENS_BRANCHES:
+            raise ValueError("Select a valid Malens branch.")
+        return value
+
+
+def utc_now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat()
+
+
+@router.get("/api/staff/attendance/current")
+def staff_current_attendance(request: Request, response: Response):
+    user = require_role(request, "staff")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        row = connection.execute(
+            f"""SELECT id, branch, clock_in_at, clock_out_at, status
+            FROM portal_attendance WHERE user_id = {PLACEHOLDER} AND clock_out_at IS NULL
+            ORDER BY id DESC LIMIT 1""",
+            [user["id"]],
+        ).fetchone()
+    return {"active_shift": dict(row) if row else None, "branches": list(MALENS_BRANCHES)}
+
+
+@router.get("/api/staff/attendance/history")
+def staff_attendance_history(request: Request, response: Response, limit: int = 50):
+    user = require_role(request, "staff")
+    response.headers["Cache-Control"] = "no-store"
+    limit = max(1, min(limit, 100))
+    with closing(connect()) as connection:
+        rows = connection.execute(
+            f"""SELECT id, branch, clock_in_at, clock_out_at, status
+            FROM portal_attendance WHERE user_id = {PLACEHOLDER}
+            ORDER BY clock_in_at DESC LIMIT {PLACEHOLDER}""",
+            [user["id"], limit],
+        ).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
+@router.post("/api/staff/attendance/clock-in", status_code=201)
+def staff_clock_in(data: ClockInInput, request: Request):
+    enforce_same_origin(request)
+    user = require_role(request, "staff")
+    timestamp = utc_now_iso()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            # Lock the staff row in PostgreSQL so simultaneous requests cannot
+            # create two open shifts for the same employee.
+            connection.execute(
+                f"SELECT id FROM portal_users WHERE id = {PLACEHOLDER} FOR UPDATE" if USE_POSTGRES
+                else f"SELECT id FROM portal_users WHERE id = {PLACEHOLDER}",
+                [user["id"]],
+            ).fetchone()
+            active = connection.execute(
+                f"SELECT id FROM portal_attendance WHERE user_id = {PLACEHOLDER} AND clock_out_at IS NULL LIMIT 1",
+                [user["id"]],
+            ).fetchone()
+            if active:
+                raise HTTPException(status_code=409, detail="You are already clocked in. Clock out before starting another shift.")
+            connection.execute(
+                f"""INSERT INTO portal_attendance
+                (user_id, branch, clock_in_at, status, created_at, updated_at)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, 'present', {PLACEHOLDER}, {PLACEHOLDER})""",
+                [user["id"], data.branch, timestamp, timestamp, timestamp],
+            )
+    return {"status": "clocked_in", "branch": data.branch, "clock_in_at": timestamp}
+
+
+@router.post("/api/staff/attendance/clock-out")
+def staff_clock_out(request: Request):
+    enforce_same_origin(request)
+    user = require_role(request, "staff")
+    timestamp = utc_now_iso()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            active = connection.execute(
+                f"""SELECT id, branch FROM portal_attendance
+                WHERE user_id = {PLACEHOLDER} AND clock_out_at IS NULL ORDER BY id DESC LIMIT 1""",
+                [user["id"]],
+            ).fetchone()
+            if not active:
+                raise HTTPException(status_code=409, detail="There is no active shift to clock out from.")
+            connection.execute(
+                f"UPDATE portal_attendance SET clock_out_at = {PLACEHOLDER}, updated_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                [timestamp, timestamp, active["id"]],
+            )
+    return {"status": "clocked_out", "branch": active["branch"], "clock_out_at": timestamp}
+
+
+@router.get("/api/hr/attendance")
+def hr_attendance(
+    request: Request,
+    response: Response,
+    date_from: str | None = None,
+    date_to: str | None = None,
+    branch: str | None = None,
+    staff_id: int | None = None,
+):
+    require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
+    clauses = []
+    params: list[Any] = []
+    if date_from:
+        clauses.append(f"a.clock_in_at >= {PLACEHOLDER}")
+        params.append(date_from + "T00:00:00")
+    if date_to:
+        clauses.append(f"a.clock_in_at < {PLACEHOLDER}")
+        params.append(date_to + "T23:59:59.999999")
+    if branch and branch in MALENS_BRANCHES:
+        clauses.append(f"a.branch = {PLACEHOLDER}")
+        params.append(branch)
+    if staff_id:
+        clauses.append(f"a.user_id = {PLACEHOLDER}")
+        params.append(staff_id)
+    where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+    with closing(connect()) as connection:
+        rows = connection.execute(
+            f"""SELECT a.id, a.user_id, u.full_name, u.email, u.staff_id,
+            a.branch, a.clock_in_at, a.clock_out_at, a.status
+            FROM portal_attendance a JOIN portal_users u ON u.id = a.user_id
+            {where}
+            ORDER BY a.clock_in_at DESC LIMIT 1000""",
+            params,
+        ).fetchall()
+    return {"items": [dict(row) for row in rows], "branches": list(MALENS_BRANCHES)}
