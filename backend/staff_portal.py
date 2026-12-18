@@ -6,7 +6,7 @@ import smtplib
 import secrets
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from email.message import EmailMessage
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -44,6 +44,17 @@ class LoginInput(BaseModel):
     @classmethod
     def normalize_email(cls, value: str) -> str:
         return value.strip().lower()
+
+
+@contextmanager
+def transaction(connection):
+    """Commit/rollback a transaction without closing the shared connection."""
+    if USE_POSTGRES:
+        with connection.transaction():
+            yield
+    else:
+        with transaction(connection):
+            yield
 
 
 def connect():
@@ -124,7 +135,7 @@ def initialize_staff_portal() -> None:
             target_user_id INTEGER, details TEXT NOT NULL, created_at TEXT NOT NULL
         )"""
     with closing(connect()) as connection:
-        with connection:
+        with transaction(connection):
             for statement in statements:
                 connection.execute(statement)
             hr_email = os.getenv("HR_EMAIL", "malensmedia@gmail.com").strip().lower()
@@ -178,7 +189,7 @@ def login_for_role(data: LoginInput, role: str, request: Request, response: Resp
     client_key = hashlib.sha256((role + ":" + client_ip).encode()).hexdigest()
     now = time.time()
     with closing(connect()) as connection:
-        with connection:
+        with transaction(connection):
             connection.execute(
                 f"DELETE FROM portal_login_attempts WHERE window_started_at < {PLACEHOLDER}",
                 [now - 900],
@@ -207,13 +218,13 @@ def login_for_role(data: LoginInput, role: str, request: Request, response: Resp
             [data.email, role],
         ).fetchone()
         if not row or not row["is_active"] or not verify_password(data.password, row["password_hash"]):
-            with connection:
+            with transaction(connection):
                 connection.execute(
                     f"UPDATE portal_login_attempts SET failed_attempts = {PLACEHOLDER} WHERE client_key = {PLACEHOLDER}",
                     [failed + 1, client_key],
                 )
             raise HTTPException(status_code=401, detail="Email or password is incorrect.")
-        with connection:
+        with transaction(connection):
             connection.execute(
                 f"DELETE FROM portal_login_attempts WHERE client_key = {PLACEHOLDER}", [client_key]
             )
@@ -221,7 +232,7 @@ def login_for_role(data: LoginInput, role: str, request: Request, response: Resp
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         now = time.time()
         from datetime import datetime, timezone
-        with connection:
+        with transaction(connection):
             connection.execute(f"DELETE FROM portal_sessions WHERE expires_at <= {PLACEHOLDER}", [now])
             connection.execute(
                 f"""INSERT INTO portal_sessions (token_hash, user_id, role, expires_at)
@@ -246,7 +257,7 @@ def logout_for_role(request: Request, response: Response, role: str) -> dict[str
     if token:
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         with closing(connect()) as connection:
-            with connection:
+            with transaction(connection):
                 connection.execute(
                     f"DELETE FROM portal_sessions WHERE token_hash = {PLACEHOLDER} AND role = {PLACEHOLDER}",
                     [token_hash, role],
@@ -401,7 +412,7 @@ def create_staff_invitation(data: InviteStaffInput, request: Request):
         token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
         created_at = datetime.now(timezone.utc).isoformat()
         expires_at = now + 48 * 60 * 60
-        with connection:
+        with transaction(connection):
             connection.execute(
                 f"""INSERT INTO portal_invitations
                 (email, full_name, staff_id, department, token_hash, expires_at, created_at)
@@ -424,7 +435,7 @@ def create_staff_invitation(data: InviteStaffInput, request: Request):
         send_staff_invitation(data.email, data.full_name, invite_url)
     except Exception:
         with closing(connect()) as connection:
-            with connection:
+            with transaction(connection):
                 connection.execute(
                     f"UPDATE portal_invitations SET revoked_at = {PLACEHOLDER} WHERE token_hash = {PLACEHOLDER}",
                     [datetime.now(timezone.utc).isoformat(), token_hash],
@@ -459,7 +470,7 @@ def activate_staff_account(data: ActivateStaffInput, request: Request):
     timestamp = datetime.now(timezone.utc).isoformat()
     lock = " FOR UPDATE" if USE_POSTGRES else ""
     with closing(connect()) as connection:
-        with connection:
+        with transaction(connection):
             invitation = connection.execute(
                 f"""SELECT id, email, full_name, staff_id, department FROM portal_invitations
                 WHERE token_hash = {PLACEHOLDER} AND used_at IS NULL AND revoked_at IS NULL
