@@ -17,6 +17,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from psycopg.rows import dict_row
 
+from staff_portal import initialize_staff_portal, router as staff_portal_router
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -203,10 +205,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
                 ON admin_sessions (expires_at)
                 """
             )
+    initialize_staff_portal()
     yield
 
 
 app = FastAPI(title="Malens Diagnostics", lifespan=lifespan)
+app.include_router(staff_portal_router)
 
 
 def open_database_connection() -> sqlite3.Connection | psycopg.Connection[dict[str, Any]]:
