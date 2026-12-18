@@ -17,10 +17,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from psycopg.rows import dict_row
 
-from staff_portal import initialize_staff_portal, router as staff_portal_router
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+
+from staff_portal import initialize_staff_portal, router as staff_portal_router
 
 DEFAULT_DB_PATH = BASE_DIR / "data" / "contact_submissions.sqlite3"
 configured_db_path = Path(os.getenv("CONTACT_DB_PATH", str(DEFAULT_DB_PATH)))
