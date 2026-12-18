@@ -91,6 +91,10 @@ def initialize_staff_portal() -> None:
             expires_at DOUBLE PRECISION NOT NULL
         )""",
         """CREATE INDEX IF NOT EXISTS idx_portal_sessions_expiry ON portal_sessions (expires_at)""",
+        """CREATE TABLE IF NOT EXISTS portal_login_attempts (
+            client_key TEXT PRIMARY KEY, window_started_at DOUBLE PRECISION NOT NULL,
+            failed_attempts INTEGER NOT NULL
+        )""",
         """CREATE TABLE IF NOT EXISTS portal_invitations (
             id BIGINT PRIMARY KEY, email TEXT NOT NULL, full_name TEXT NOT NULL,
             staff_id TEXT, department TEXT, token_hash TEXT NOT NULL UNIQUE,
@@ -150,15 +154,50 @@ def session_user(request: Request, role: str) -> dict[str, Any] | None:
     return dict(row) if row else None
 
 
-def login_for_role(data: LoginInput, role: str, response: Response) -> dict[str, str]:
+def login_for_role(data: LoginInput, role: str, request: Request, response: Response) -> dict[str, str]:
+    client_ip = request.client.host if request.client else "unknown"
+    client_key = hashlib.sha256((role + ":" + client_ip).encode()).hexdigest()
+    now = time.time()
     with closing(connect()) as connection:
+        with connection:
+            connection.execute(
+                f"DELETE FROM portal_login_attempts WHERE window_started_at < {PLACEHOLDER}",
+                [now - 900],
+            )
+            connection.execute(
+                f"""INSERT INTO portal_login_attempts (client_key, window_started_at, failed_attempts)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, 0) ON CONFLICT (client_key) DO NOTHING""",
+                [client_key, now],
+            )
+            attempts = connection.execute(
+                f"SELECT window_started_at, failed_attempts FROM portal_login_attempts WHERE client_key = {PLACEHOLDER}",
+                [client_key],
+            ).fetchone()
+            failed = int(attempts["failed_attempts"])
+            if now - float(attempts["window_started_at"]) >= 900:
+                failed = 0
+                connection.execute(
+                    f"UPDATE portal_login_attempts SET window_started_at = {PLACEHOLDER}, failed_attempts = 0 WHERE client_key = {PLACEHOLDER}",
+                    [now, client_key],
+                )
+            if failed >= 5:
+                raise HTTPException(status_code=429, detail="Too many sign-in attempts. Try again in 15 minutes.")
         row = connection.execute(
             f"""SELECT id, password_hash, is_active FROM portal_users
             WHERE email = {PLACEHOLDER} AND role = {PLACEHOLDER}""",
             [data.email, role],
         ).fetchone()
         if not row or not row["is_active"] or not verify_password(data.password, row["password_hash"]):
+            with connection:
+                connection.execute(
+                    f"UPDATE portal_login_attempts SET failed_attempts = {PLACEHOLDER} WHERE client_key = {PLACEHOLDER}",
+                    [failed + 1, client_key],
+                )
             raise HTTPException(status_code=401, detail="Email or password is incorrect.")
+        with connection:
+            connection.execute(
+                f"DELETE FROM portal_login_attempts WHERE client_key = {PLACEHOLDER}", [client_key]
+            )
         token = secrets.token_urlsafe(40)
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         now = time.time()
@@ -198,8 +237,8 @@ def logout_for_role(request: Request, response: Response, role: str) -> dict[str
 
 
 @router.post("/api/hr/login")
-def hr_login(data: LoginInput, response: Response):
-    return login_for_role(data, "hr", response)
+def hr_login(data: LoginInput, request: Request, response: Response):
+    return login_for_role(data, "hr", request, response)
 
 
 @router.get("/api/hr/session")
@@ -215,8 +254,8 @@ def hr_logout(request: Request, response: Response):
 
 
 @router.post("/api/staff/login")
-def staff_login(data: LoginInput, response: Response):
-    return login_for_role(data, "staff", response)
+def staff_login(data: LoginInput, request: Request, response: Response):
+    return login_for_role(data, "staff", request, response)
 
 
 @router.get("/api/staff/session")
