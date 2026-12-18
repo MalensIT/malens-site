@@ -7,8 +7,9 @@ import Footer from "./Footer";
 import Header from "./Header";
 
 export default function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
-  const isAdmin = usePathname() === "/admin";
-  if (isAdmin) return children;
+  const pathname = usePathname();
+  const isPrivatePortal = pathname === "/admin" || pathname.startsWith("/staff/") || pathname.startsWith("/hr/");
+  if (isPrivatePortal) return children;
 
   return (
     <>
