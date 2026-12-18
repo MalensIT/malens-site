@@ -7,7 +7,8 @@ A private internal portal for Malens employees and the single HR administrator. 
 ## Confirmed product decisions
 
 - Staff accounts are created through HR-issued invitations; there is no public self-registration.
-- There is one HR administrator account.
+- There is one HR administrator account, using malensmedia@gmail.com as the HR login email.
+- The same address, malensmedia@gmail.com, is the confirmed sender/from address for staff invitation emails.
 - Staff sign in and use a simple Clock In / Clock Out workflow.
 - Staff manually select the branch where they are working at clock-in.
 - The selected branch is attached to that attendance shift and cannot be changed by the employee after clock-in.
@@ -94,8 +95,8 @@ Extend the existing Next.js frontend and FastAPI backend with PostgreSQL as the 
 - Grace period for lateness.
 - Whether breaks are tracked.
 - Weekend/public-holiday rules.
-- Whether HR wants daily exports generated manually or automatically, and at what time.
-- Invitation sender/from address: malensmedia@gmail.com (confirmed). SMTP or transactional-email provider credentials and domain authentication still need to be configured securely in deployment environment variables before invitations can actually be delivered.
+- Whether HR wants daily exports generated manually or automatically.
+- SMTP or transactional-email provider credentials and domain authentication must be configured securely in deployment environment variables before invitations can actually be delivered.
 
 ## Delivery stages
 
