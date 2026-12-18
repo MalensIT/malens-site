@@ -264,7 +264,8 @@ def hr_login(data: LoginInput, request: Request, response: Response):
         raise
     except Exception as exc:
         # Emit a compact diagnostic marker so preview logs expose the failure class.
-        print(f"HR_LOGIN_DIAGNOSTIC exception_type={type(exc).__name__}")
+        diagnostic = str(exc).replace(DATABASE_URL or "", "[database-url-redacted]") if DATABASE_URL else str(exc)
+        print(f"HR_LOGIN_DIAGNOSTIC exception_type={type(exc).__name__} sqlstate={getattr(exc, 'sqlstate', None)} message={diagnostic[:500]}")
         raise
 
 
