@@ -99,13 +99,13 @@ Extend the existing Next.js frontend and FastAPI backend with PostgreSQL as the 
 - Whether breaks are tracked.
 - Weekend/public-holiday rules.
 - Whether HR wants daily exports generated manually or automatically.
-- SMTP sender credentials are configured as Preview environment variables for the feature branch, but invitation delivery is not implemented or tested yet. Email delivery must be tested before staff invitations are used.
+- SMTP sender credentials are configured as Preview environment variables for the feature branch. Invitation sending is implemented but not yet verified with a real delivery test.
 
 ## Delivery stages
 
 1. Confirm attendance policies and invitation delivery.
 2. Implement database tables and secure staff/HR authentication. (Initial schema, login/session endpoints, and sign-in pages are now on the feature branch.)
-3. Implement invitation and account activation.
+3. Implement invitation and account activation. (HR invitation endpoint, single-use 48-hour tokens, email sending, and staff activation screen are now on the feature branch; SMTP delivery still needs a live test.)
 4. Implement staff dashboard and branch-based clock-in/out.
 5. Implement HR dashboard, requests, corrections, and audit history.
 6. Implement Excel export and automated tests.
