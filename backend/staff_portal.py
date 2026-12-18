@@ -95,6 +95,7 @@ def initialize_staff_portal() -> None:
     if not USE_POSTGRES:
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     id_column = "BIGSERIAL PRIMARY KEY" if USE_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
+    attendance_id_column = "BIGSERIAL PRIMARY KEY" if USE_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
     statements = [
         f"""CREATE TABLE IF NOT EXISTS portal_users (
             id {id_column},
@@ -142,8 +143,8 @@ def initialize_staff_portal() -> None:
         with transaction(connection):
             for statement in statements:
                 connection.execute(statement)
-            connection.execute("""CREATE TABLE IF NOT EXISTS portal_attendance (
-                id BIGSERIAL PRIMARY KEY,
+            connection.execute(f"""CREATE TABLE IF NOT EXISTS portal_attendance (
+                id {attendance_id_column},
                 user_id BIGINT NOT NULL,
                 branch TEXT NOT NULL,
                 clock_in_at TEXT NOT NULL,
