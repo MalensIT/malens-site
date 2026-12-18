@@ -349,6 +349,14 @@ def send_staff_invitation(email: str, full_name: str, invite_url: str) -> None:
             server.send_message(message)
 
 
+def require_role(request: Request, role: str) -> dict[str, Any]:
+    """Require an active authenticated portal session for the requested role."""
+    user = session_user(request, role)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Please sign in to continue.")
+    return user
+
+
 
 @router.get("/api/hr/invitations")
 def list_staff_invitations(request: Request, response: Response):
