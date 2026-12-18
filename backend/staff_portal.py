@@ -9,6 +9,7 @@ import time
 from contextlib import closing
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 import psycopg
@@ -160,7 +161,19 @@ def session_user(request: Request, role: str) -> dict[str, Any] | None:
     return dict(row) if row else None
 
 
+def enforce_same_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if origin:
+        origin_host = urlsplit(origin).netloc.lower()
+        request_host = request.headers.get("host", "").lower()
+        if not origin_host or origin_host != request_host:
+            raise HTTPException(status_code=403, detail="Cross-origin request rejected.")
+    elif request.headers.get("sec-fetch-site", "").lower() == "cross-site":
+        raise HTTPException(status_code=403, detail="Cross-origin request rejected.")
+
+
 def login_for_role(data: LoginInput, role: str, request: Request, response: Response) -> dict[str, str]:
+    enforce_same_origin(request)
     client_ip = request.client.host if request.client else "unknown"
     client_key = hashlib.sha256((role + ":" + client_ip).encode()).hexdigest()
     now = time.time()
@@ -227,6 +240,7 @@ def login_for_role(data: LoginInput, role: str, request: Request, response: Resp
 
 
 def logout_for_role(request: Request, response: Response, role: str) -> dict[str, str]:
+    enforce_same_origin(request)
     cookie = HR_COOKIE if role == "hr" else STAFF_COOKIE
     token = request.cookies.get(cookie)
     if token:
@@ -350,6 +364,7 @@ def list_staff_invitations(request: Request, response: Response):
 
 @router.post("/api/hr/invitations", status_code=201)
 def create_staff_invitation(data: InviteStaffInput, request: Request):
+    enforce_same_origin(request)
     hr_user = require_role(request, "hr")
     now = time.time()
     from datetime import datetime, timezone
@@ -420,7 +435,8 @@ def validate_staff_invitation(token: str):
 
 
 @router.post("/api/staff/activate")
-def activate_staff_account(data: ActivateStaffInput):
+def activate_staff_account(data: ActivateStaffInput, request: Request):
+    enforce_same_origin(request)
     token_hash = hashlib.sha256(data.token.encode()).hexdigest()
     now = time.time()
     from datetime import datetime, timezone
