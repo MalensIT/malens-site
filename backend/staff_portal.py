@@ -23,7 +23,10 @@ PLACEHOLDER = "%s" if USE_POSTGRES else "?"
 DB_PATH = Path(os.getenv("CONTACT_DB_PATH", str(BASE_DIR / "data" / "contact_submissions.sqlite3")))
 if not DB_PATH.is_absolute():
     DB_PATH = BASE_DIR / DB_PATH
-COOKIE_SECURE = os.getenv("ADMIN_COOKIE_SECURE", "false").strip().lower() in {"1", "true", "yes", "on"}
+COOKIE_SECURE = (
+    os.getenv("ADMIN_COOKIE_SECURE", "false").strip().lower() in {"1", "true", "yes", "on"}
+    or os.getenv("VERCEL_ENV", "").lower() in {"preview", "production"}
+)
 SESSION_TTL = 12 * 60 * 60
 HR_COOKIE = "malens_hr_session"
 STAFF_COOKIE = "malens_staff_session"
@@ -334,8 +337,9 @@ def send_staff_invitation(email: str, full_name: str, invite_url: str) -> None:
 
 
 @router.get("/api/hr/invitations")
-def list_staff_invitations(request: Request):
+def list_staff_invitations(request: Request, response: Response):
     require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
     with closing(connect()) as connection:
         rows = connection.execute(
             """SELECT id, email, full_name, staff_id, department, created_at, expires_at, used_at, revoked_at
