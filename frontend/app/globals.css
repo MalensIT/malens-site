@@ -497,3 +497,120 @@ h1,h2,h3,.brand,.brand-name,.foot-name,.home-service-card h3,.home-proof-item st
  .faq-answer{padding:0 16px 17px}
  .faq-hero-meta{flex-wrap:wrap}
 }
+
+
+/* Premium mobile composition — intentionally art-directed for small screens */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 78px; }
+  body { font-size: 15px; line-height: 1.62; overflow-x: hidden; }
+  .container { width: 100%; padding-inline: 20px; }
+  section { padding: 52px 0; }
+  h2 { font-size: clamp(1.65rem, 7vw, 2.25rem); line-height: 1.12; }
+  .lead { font-size: 1.04rem; line-height: 1.65; }
+  .site-header { position: sticky; top: 0; }
+  .nav { height: 70px; gap: 12px; }
+  .brand { min-width: 0; gap: 9px; }
+  .brand img { width: 39px; height: 39px; flex: 0 0 39px; object-fit: contain; }
+  .brand-name { font-size: clamp(.78rem, 3.1vw, .98rem); line-height: 1.12; letter-spacing: -.025em; }
+  .brand-name small { margin-top: 3px; font-size: clamp(.43rem, 1.8vw, .53rem); letter-spacing: .025em; line-height: 1.2; }
+  .menu-btn { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #e3e5ef; border-radius: 8px; background: #f8f9fc; font-size: 1.45rem; line-height: 1; }
+  .nav-links { top: 70px; left: 0; right: 0; gap: 3px; padding: 12px 20px 20px; border-top: 1px solid #eef0f5; border-bottom: 1px solid var(--line); box-shadow: 0 18px 34px rgba(20,20,55,.12); max-height: calc(100dvh - 70px); overflow-y: auto; }
+  .nav-links li { width: 100%; }
+  .nav-links li a:not(.btn) { display: flex; align-items: center; min-height: 44px; padding: 9px 4px; font-size: .98rem; }
+  .nav-links li:last-child { padding-top: 8px; }
+  .nav-links li:last-child .btn { display: flex; justify-content: center; width: 100%; min-height: 46px; align-items: center; }
+  .home-hero { padding: 46px 0 54px; }
+  .home-hero-grid { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .home-hero-copy { max-width: 560px; }
+  .home-hero .eyebrow { margin-bottom: 14px; font-size: .7rem; letter-spacing: .12em; }
+  .home-hero h1 { max-width: 11ch; font-size: clamp(2.75rem, 11.5vw, 4.2rem); line-height: 1.01; letter-spacing: -.055em; }
+  .home-hero .lead { max-width: 34ch; margin-top: 17px; font-size: 1rem; }
+  .home-hero .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; max-width: 360px; }
+  .home-hero .hero-actions .btn, .home-secondary-link { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; padding: 11px 16px; }
+  .home-location-note { margin-top: 18px; font-size: .84rem; }
+  .home-hero-media { width: calc(100% - 10px); max-width: 520px; margin: 0 auto; padding: 0 0 18px 10px; }
+  .home-hero-image { max-width: none; border-radius: 10px; }
+  .home-hero-image img { width: 100%; max-height: 390px; object-fit: cover; object-position: center 35%; }
+  .home-hero-card { left: -8px; bottom: 0; min-width: 0; max-width: calc(100% - 12px); gap: 10px; padding: 11px 13px; border-radius: 8px; }
+  .home-hero-card-mark { width: 38px; height: 38px; font-size: 1.25rem; }
+  .home-hero-card strong { font-size: .88rem; }
+  .home-hero-card small { font-size: .73rem; }
+  .home-proof { padding: 0 0 42px; background: #f7f8fa; }
+  .home-proof-grid { grid-template-columns: 1fr; border-radius: 10px; }
+  .home-proof-item { gap: 13px; padding: 17px 18px; }
+  .home-proof-item strong { font-size: .94rem; }
+  .home-proof-item small { font-size: .82rem; }
+  .home-section-heading { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 24px; }
+  .home-section-heading h2 { max-width: 16ch; font-size: clamp(1.75rem, 7.5vw, 2.35rem); }
+  .home-services-link { padding: 10px 14px; font-size: .88rem; }
+  .home-service-grid, .grid-3, .equipment-grid, .service-catalog, .service-directory, .health-tip-grid, .guide-grid, .branches, .pk-grid { grid-template-columns: 1fr; gap: 13px; }
+  .home-service-card { min-height: 0; padding: 22px 20px 42px; border-radius: 10px; }
+  .home-service-top { margin-bottom: 18px; }
+  .home-service-card h3 { font-size: 1.08rem; }
+  .home-service-card p { font-size: .9rem; }
+  .home-service-arrow { right: 19px; bottom: 15px; }
+  .card, .health-tip-card, .guide-card, .service-detail-card, .service-category, .branch, .pkg { border-radius: 10px; }
+  .card, .health-tip-card, .guide-card, .branch, .pkg { padding: 21px; }
+  .service-detail-content { padding: 19px; }
+  .equipment-card figcaption { right: 15px; bottom: 15px; left: 15px; }
+  .equipment-card figcaption strong { font-size: 1.05rem; }
+  .split, .community-layout, .page-hero-grid, .contact-layout, .vm-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .about-img, .community-photo { width: min(100%, 360px); }
+  .page-head { padding: 48px 0 44px; }
+  .page-head h1 { max-width: 13ch; font-size: clamp(2.45rem, 10vw, 3.5rem); line-height: 1.02; }
+  .page-head .lead { margin-top: 16px; font-size: 1rem; }
+  .page-hero-grid { gap: 25px; }
+  .page-hero-visual { width: min(100%, 290px); max-width: 290px; }
+  .page-head .hero-actions, .contact-quick-links { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .page-head .hero-actions .btn, .contact-quick-links .btn { display: flex; justify-content: center; align-items: center; min-height: 46px; }
+  .contact-form-card, .contact-info-card { padding: 21px; }
+  .contact-form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .contact-form-grid .contact-wide { grid-column: auto; }
+  .contact-form-grid input, .contact-form-grid select, .contact-form-grid textarea { min-height: 46px; font-size: 16px; }
+  .contact-form-grid textarea { min-height: 125px; }
+  .vm { padding: 25px 22px; }
+  .guide-group-heading { grid-template-columns: 1fr; padding: 20px; }
+  .service-category summary { padding: 16px; font-size: .96rem; }
+  .service-name-list { columns: 1; padding: 14px 18px 18px 34px; }
+  .filters { gap: 8px; margin-bottom: 20px; }
+  .filter { padding: 8px 13px; font-size: .85rem; }
+  .branch { padding: 21px; }
+  .branch .actions { display: grid; grid-template-columns: 1fr; }
+  .branch .actions .btn { justify-content: center; text-align: center; }
+  .pkg .price { font-size: 1.7rem; }
+  .faq-hero { padding: 48px 0 42px; }
+  .faq-intro { margin-bottom: 25px; }
+  .faq-groups { gap: 27px; }
+  .faq-group { grid-template-columns: 1fr; gap: 12px; }
+  .faq-group-heading { gap: 12px; }
+  .faq-item { border-radius: 10px; }
+  .faq-item summary { gap: 12px; padding: 15px; font-size: .92rem; }
+  .faq-answer { padding: 0 15px 16px; font-size: .9rem; }
+  .faq-contact-cta { align-items: stretch; flex-direction: column; gap: 18px; margin-top: 30px; padding: 25px 21px; border-radius: 12px; }
+  .faq-cta-actions { align-items: stretch; flex-direction: column; gap: 14px; }
+  .faq-cta-actions .btn { text-align: center; }
+  .site-footer { margin-top: 52px; padding: 42px 0 22px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+  .site-footer ul { gap: 8px; }
+  .copy { margin-top: 25px; font-size: .78rem; }
+  .social-connect { right: 12px; bottom: 82px; max-width: calc(100vw - 24px); padding: 10px 11px; }
+  .social-connect-links { gap: 10px; flex-wrap: wrap; }
+  .social-connect-links a { font-size: .76rem; }
+  .chat-fab { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+  .chat-panel { right: 10px; bottom: 78px; width: calc(100vw - 20px); max-height: min(76dvh, 620px); }
+  .chat-body { max-height: min(42dvh, 320px); }
+  .slideshow-track { min-height: 0; }
+  .slideshow-slide, .slideshow-slide img { max-height: min(68dvh, 480px); }
+  .slideshow-controls { align-items: center; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 390px) {
+  .container { padding-inline: 16px; }
+  .nav { gap: 8px; }
+  .brand img { width: 35px; height: 35px; flex-basis: 35px; }
+  .brand-name { font-size: .75rem; }
+  .brand-name small { font-size: .4rem; }
+  .home-hero h1 { font-size: clamp(2.55rem, 11.2vw, 3rem); }
+  .home-hero-media { width: calc(100% - 4px); padding-left: 4px; }
+  .home-hero-card { left: -4px; }
+  .faq-item summary { font-size: .87rem; }
+}
