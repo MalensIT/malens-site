@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import Footer from "./Footer";
 import Header from "./Header";
+import WelcomeRobot from "./WelcomeRobot";
 
 export default function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
@@ -14,6 +15,7 @@ export default function SiteChrome({ children }: Readonly<{ children: ReactNode 
   return (
     <>
       <Header />
+      <WelcomeRobot />
       {children}
       <Footer />
       <Script src="/js/assistant.js" strategy="afterInteractive" />
