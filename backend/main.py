@@ -20,6 +20,8 @@ from psycopg.rows import dict_row
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+from staff_portal import initialize_staff_portal, router as staff_portal_router
+
 DEFAULT_DB_PATH = BASE_DIR / "data" / "contact_submissions.sqlite3"
 configured_db_path = Path(os.getenv("CONTACT_DB_PATH", str(DEFAULT_DB_PATH)))
 DB_PATH = configured_db_path if configured_db_path.is_absolute() else BASE_DIR / configured_db_path
@@ -203,10 +205,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
                 ON admin_sessions (expires_at)
                 """
             )
+    initialize_staff_portal()
     yield
 
 
 app = FastAPI(title="Malens Diagnostics", lifespan=lifespan)
+app.include_router(staff_portal_router)
 
 
 def open_database_connection() -> sqlite3.Connection | psycopg.Connection[dict[str, Any]]:
