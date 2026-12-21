@@ -276,7 +276,7 @@ def login_for_role(data: LoginInput, role: str, request: Request, response: Resp
                 [datetime.now(timezone.utc).isoformat(), row["id"]],
             )
     cookie = HR_COOKIE if role == "hr" else STAFF_COOKIE
-    response.set_cookie(cookie, token, max_age=SESSION_TTL, httponly=True, secure=COOKIE_SECURE,
+    response.set_cookie(cookie, token, httponly=True, secure=COOKIE_SECURE,
                         samesite="strict", path=f"/api/{role}")
     response.headers["Cache-Control"] = "no-store"
     return {"status": "authenticated"}
