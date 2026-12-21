@@ -28,7 +28,14 @@ export default function WelcomeRobot() {
   useEffect(() => {
     if (!visible) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") {
+        try {
+          window.sessionStorage.setItem("malens-welcome-seen", "1");
+        } catch {
+          // Ignore unavailable browser storage.
+        }
+        setVisible(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
