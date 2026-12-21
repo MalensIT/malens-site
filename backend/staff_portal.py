@@ -155,6 +155,21 @@ def initialize_staff_portal() -> None:
             )""")
             connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_attendance_user_date ON portal_attendance (user_id, clock_in_at)")
             connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_attendance_branch_date ON portal_attendance (branch, clock_in_at)")
+            message_id_column = "BIGSERIAL PRIMARY KEY" if USE_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
+            connection.execute("""CREATE TABLE IF NOT EXISTS portal_message_threads (
+                id BIGSERIAL PRIMARY KEY, staff_user_id BIGINT NOT NULL UNIQUE,
+                status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+            )""" if USE_POSTGRES else """CREATE TABLE IF NOT EXISTS portal_message_threads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, staff_user_id INTEGER NOT NULL UNIQUE,
+                status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+            )""")
+            connection.execute(f"""CREATE TABLE IF NOT EXISTS portal_messages (
+                id {message_id_column}, thread_id BIGINT NOT NULL, sender_user_id BIGINT NOT NULL,
+                sender_role TEXT NOT NULL CHECK (sender_role IN ('staff', 'hr')),
+                body TEXT NOT NULL, created_at TEXT NOT NULL, read_at TEXT
+            )""")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_messages_thread_date ON portal_messages (thread_id, created_at)")
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_portal_messages_unread ON portal_messages (sender_role, read_at)")
             hr_email = os.getenv("HR_EMAIL", "malensmedia@gmail.com").strip().lower()
             hr_password = os.getenv("HR_PASSWORD", "")
             if hr_password:
@@ -712,3 +727,193 @@ def hr_attendance(
             params,
         ).fetchall()
     return {"items": [dict(row) for row in rows], "branches": list(MALENS_BRANCHES)}
+
+
+# Staff–HR messaging ---------------------------------------------------------
+
+class PortalMessageInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    body: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("body")
+    @classmethod
+    def trim_message_body(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Write a message before sending.")
+        return value
+
+
+class MessageStatusInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: str
+
+    @field_validator("status")
+    @classmethod
+    def validate_status(cls, value: str) -> str:
+        if value not in {"open", "resolved"}:
+            raise ValueError("Choose open or resolved.")
+        return value
+
+
+def get_or_create_message_thread(connection, staff_user_id: int, timestamp: str):
+    connection.execute(
+        f"""INSERT INTO portal_message_threads (staff_user_id, status, created_at, updated_at)
+        VALUES ({PLACEHOLDER}, 'open', {PLACEHOLDER}, {PLACEHOLDER})
+        ON CONFLICT (staff_user_id) DO NOTHING""",
+        [staff_user_id, timestamp, timestamp],
+    )
+    return connection.execute(
+        f"SELECT id, status FROM portal_message_threads WHERE staff_user_id = {PLACEHOLDER}",
+        [staff_user_id],
+    ).fetchone()
+
+
+def message_dict(row):
+    return {
+        "id": row["id"], "sender_role": row["sender_role"],
+        "sender_name": row["sender_name"], "body": row["body"],
+        "created_at": row["created_at"], "read_at": row["read_at"],
+    }
+
+
+@router.get("/api/staff/messages")
+def staff_messages(request: Request, response: Response):
+    user = require_role(request, "staff")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        thread = connection.execute(
+            f"SELECT id, status FROM portal_message_threads WHERE staff_user_id = {PLACEHOLDER}",
+            [user["id"]],
+        ).fetchone()
+        if not thread:
+            return {"thread": None, "items": []}
+        with transaction(connection):
+            connection.execute(
+                f"UPDATE portal_messages SET read_at = {PLACEHOLDER} WHERE thread_id = {PLACEHOLDER} AND sender_role = 'hr' AND read_at IS NULL",
+                [utc_now_iso(), thread["id"]],
+            )
+        rows = connection.execute(
+            f"""SELECT m.id, m.sender_role, u.full_name AS sender_name, m.body, m.created_at, m.read_at
+            FROM portal_messages m JOIN portal_users u ON u.id = m.sender_user_id
+            WHERE m.thread_id = {PLACEHOLDER} ORDER BY m.created_at ASC, m.id ASC LIMIT 500""",
+            [thread["id"]],
+        ).fetchall()
+    return {"thread": {"status": thread["status"]}, "items": [message_dict(row) for row in rows]}
+
+
+@router.post("/api/staff/messages", status_code=201)
+def send_staff_message(data: PortalMessageInput, request: Request):
+    enforce_same_origin(request)
+    user = require_role(request, "staff")
+    timestamp = utc_now_iso()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            thread = get_or_create_message_thread(connection, user["id"], timestamp)
+            connection.execute(
+                f"INSERT INTO portal_messages (thread_id, sender_user_id, sender_role, body, created_at) VALUES ({PLACEHOLDER}, {PLACEHOLDER}, 'staff', {PLACEHOLDER}, {PLACEHOLDER})",
+                [thread["id"], user["id"], data.body, timestamp],
+            )
+            connection.execute(
+                f"UPDATE portal_message_threads SET status = 'open', updated_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                [timestamp, thread["id"]],
+            )
+    return {"status": "sent", "created_at": timestamp}
+
+
+@router.get("/api/hr/messages")
+def hr_message_threads(request: Request, response: Response):
+    require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        rows = connection.execute("""
+            SELECT t.id AS thread_id, t.staff_user_id, t.status, t.updated_at,
+                   u.full_name, u.email, u.staff_id,
+                   (SELECT m.body FROM portal_messages m WHERE m.thread_id = t.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_message,
+                   (SELECT m.created_at FROM portal_messages m WHERE m.thread_id = t.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_message_at,
+                   (SELECT COUNT(*) FROM portal_messages m WHERE m.thread_id = t.id AND m.sender_role = 'staff' AND m.read_at IS NULL) AS unread_count
+            FROM portal_message_threads t JOIN portal_users u ON u.id = t.staff_user_id
+            WHERE u.role = 'staff' AND u.is_active = 1
+            ORDER BY t.updated_at DESC LIMIT 500
+        """).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
+@router.get("/api/hr/messages/{staff_user_id}")
+def hr_get_staff_messages(staff_user_id: int, request: Request, response: Response):
+    require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        staff = connection.execute(
+            f"SELECT id, full_name, email, staff_id FROM portal_users WHERE id = {PLACEHOLDER} AND role = 'staff' AND is_active = 1",
+            [staff_user_id],
+        ).fetchone()
+        if not staff:
+            raise HTTPException(status_code=404, detail="Staff account not found.")
+        thread = connection.execute(
+            f"SELECT id, status FROM portal_message_threads WHERE staff_user_id = {PLACEHOLDER}",
+            [staff_user_id],
+        ).fetchone()
+        if not thread:
+            return {"staff": dict(staff), "thread": None, "items": []}
+        with transaction(connection):
+            connection.execute(
+                f"UPDATE portal_messages SET read_at = {PLACEHOLDER} WHERE thread_id = {PLACEHOLDER} AND sender_role = 'staff' AND read_at IS NULL",
+                [utc_now_iso(), thread["id"]],
+            )
+        rows = connection.execute(
+            f"""SELECT m.id, m.sender_role, u.full_name AS sender_name, m.body, m.created_at, m.read_at
+            FROM portal_messages m JOIN portal_users u ON u.id = m.sender_user_id
+            WHERE m.thread_id = {PLACEHOLDER} ORDER BY m.created_at ASC, m.id ASC LIMIT 500""",
+            [thread["id"]],
+        ).fetchall()
+    return {"staff": dict(staff), "thread": {"status": thread["status"]}, "items": [message_dict(row) for row in rows]}
+
+
+@router.post("/api/hr/messages/{staff_user_id}/reply", status_code=201)
+def hr_reply_to_staff(staff_user_id: int, data: PortalMessageInput, request: Request):
+    enforce_same_origin(request)
+    hr_user = require_role(request, "hr")
+    timestamp = utc_now_iso()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            staff = connection.execute(
+                f"SELECT id FROM portal_users WHERE id = {PLACEHOLDER} AND role = 'staff' AND is_active = 1",
+                [staff_user_id],
+            ).fetchone()
+            if not staff:
+                raise HTTPException(status_code=404, detail="Staff account not found.")
+            thread = get_or_create_message_thread(connection, staff_user_id, timestamp)
+            connection.execute(
+                f"INSERT INTO portal_messages (thread_id, sender_user_id, sender_role, body, created_at) VALUES ({PLACEHOLDER}, {PLACEHOLDER}, 'hr', {PLACEHOLDER}, {PLACEHOLDER})",
+                [thread["id"], hr_user["id"], data.body, timestamp],
+            )
+            connection.execute(
+                f"UPDATE portal_message_threads SET status = 'open', updated_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                [timestamp, thread["id"]],
+            )
+    return {"status": "sent", "created_at": timestamp}
+
+
+@router.post("/api/hr/messages/{staff_user_id}/status")
+def hr_update_message_status(staff_user_id: int, data: MessageStatusInput, request: Request):
+    enforce_same_origin(request)
+    hr_user = require_role(request, "hr")
+    timestamp = utc_now_iso()
+    with closing(connect()) as connection:
+        with transaction(connection):
+            thread = connection.execute(
+                f"SELECT id FROM portal_message_threads WHERE staff_user_id = {PLACEHOLDER}",
+                [staff_user_id],
+            ).fetchone()
+            if not thread:
+                raise HTTPException(status_code=404, detail="Conversation not found.")
+            connection.execute(
+                f"UPDATE portal_message_threads SET status = {PLACEHOLDER}, updated_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                [data.status, timestamp, thread["id"]],
+            )
+            connection.execute(
+                f"INSERT INTO portal_audit_log (actor_user_id, action, target_user_id, details, created_at) VALUES ({PLACEHOLDER}, 'staff_message_thread_status_changed', {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})",
+                [hr_user["id"], staff_user_id, data.status, timestamp],
+            )
+    return {"status": data.status}
