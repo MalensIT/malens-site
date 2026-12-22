@@ -122,7 +122,7 @@ def initialize_staff_portal() -> None:
             id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, full_name TEXT NOT NULL,
             staff_id TEXT, department TEXT, token_hash TEXT NOT NULL UNIQUE,
             expires_at DOUBLE PRECISION NOT NULL, created_at TEXT NOT NULL,
-            used_at TEXT, revoked_at TEXT
+            used_at TEXT, revoked_at TEXT, leave_category TEXT NOT NULL DEFAULT 'unskilled'
         )""",
         """CREATE TABLE IF NOT EXISTS portal_audit_log (
             id BIGSERIAL PRIMARY KEY, actor_user_id BIGINT, action TEXT NOT NULL,
@@ -137,7 +137,8 @@ def initialize_staff_portal() -> None:
         statements[4] = """CREATE TABLE IF NOT EXISTS portal_invitations (
             id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, full_name TEXT NOT NULL,
             staff_id TEXT, department TEXT, token_hash TEXT NOT NULL UNIQUE,
-            expires_at DOUBLE PRECISION NOT NULL, created_at TEXT NOT NULL, used_at TEXT, revoked_at TEXT
+            expires_at DOUBLE PRECISION NOT NULL, created_at TEXT NOT NULL, used_at TEXT, revoked_at TEXT,
+            leave_category TEXT NOT NULL DEFAULT 'unskilled'
         )"""
         statements[5] = """CREATE TABLE IF NOT EXISTS portal_audit_log (
             id INTEGER PRIMARY KEY AUTOINCREMENT, actor_user_id INTEGER, action TEXT NOT NULL,
@@ -151,6 +152,12 @@ def initialize_staff_portal() -> None:
         with transaction(connection):
             for statement in statements:
                 connection.execute(statement)
+            if USE_POSTGRES:
+                connection.execute("ALTER TABLE portal_invitations ADD COLUMN IF NOT EXISTS leave_category TEXT NOT NULL DEFAULT 'unskilled'")
+            else:
+                invitation_columns = {row["name"] for row in connection.execute("PRAGMA table_info(portal_invitations)").fetchall()}
+                if "leave_category" not in invitation_columns:
+                    connection.execute("ALTER TABLE portal_invitations ADD COLUMN leave_category TEXT NOT NULL DEFAULT 'unskilled'")
             connection.execute(f"""CREATE TABLE IF NOT EXISTS portal_attendance (
                 id {attendance_id_column},
                 user_id BIGINT NOT NULL,
@@ -355,6 +362,14 @@ class InviteStaffInput(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     staff_id: str = Field(default="", max_length=40)
     department: str = Field(default="", max_length=80)
+    leave_category: str
+
+    @field_validator("leave_category")
+    @classmethod
+    def validate_leave_category(cls, value: str) -> str:
+        if value not in {"skilled", "unskilled"}:
+            raise ValueError("Choose Skilled or Unskilled.")
+        return value
 
     @field_validator("email")
     @classmethod
@@ -455,10 +470,10 @@ def create_staff_invitation(data: InviteStaffInput, request: Request):
         with transaction(connection):
             connection.execute(
                 f"""INSERT INTO portal_invitations
-                (email, full_name, staff_id, department, token_hash, expires_at, created_at)
+                (email, full_name, staff_id, department, token_hash, expires_at, created_at, leave_category)
                 VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER},
-                {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
-                [data.email, data.full_name, data.staff_id, data.department, token_hash, expires_at, created_at],
+                {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                [data.email, data.full_name, data.staff_id, data.department, token_hash, expires_at, created_at, data.leave_category],
             )
             connection.execute(
                 f"""INSERT INTO portal_audit_log (actor_user_id, action, details, created_at)
@@ -512,7 +527,7 @@ def activate_staff_account(data: ActivateStaffInput, request: Request):
     with closing(connect()) as connection:
         with transaction(connection):
             invitation = connection.execute(
-                f"""SELECT id, email, full_name, staff_id, department FROM portal_invitations
+                f"""SELECT id, email, full_name, staff_id, department, leave_category FROM portal_invitations
                 WHERE token_hash = {PLACEHOLDER} AND used_at IS NULL AND revoked_at IS NULL
                 AND expires_at > {PLACEHOLDER}{lock}""",
                 [token_hash, now],
@@ -521,10 +536,11 @@ def activate_staff_account(data: ActivateStaffInput, request: Request):
                 raise HTTPException(status_code=400, detail="This invitation is invalid, expired, or already used.")
             connection.execute(
                 f"""INSERT INTO portal_users
-                (email, full_name, password_hash, role, is_active, staff_id, department, created_at)
-                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, 'staff', 1, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                (email, full_name, password_hash, role, is_active, staff_id, department, created_at, leave_category, annual_leave_days)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, 'staff', 1, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
                 [invitation["email"], invitation["full_name"], password_hash(data.password),
-                 invitation["staff_id"], invitation["department"], timestamp],
+                 invitation["staff_id"], invitation["department"], timestamp, invitation["leave_category"],
+                 14 if invitation["leave_category"] == "skilled" else 7],
             )
             updated = connection.execute(
                 f"UPDATE portal_invitations SET used_at = {PLACEHOLDER} WHERE id = {PLACEHOLDER} AND used_at IS NULL",
@@ -608,6 +624,14 @@ class AccountRequestReviewInput(BaseModel):
     full_name: str = Field(default="", max_length=120)
     staff_id: str = Field(default="", max_length=40)
     department: str = Field(default="", max_length=80)
+    leave_category: str = ""
+
+    @field_validator("leave_category")
+    @classmethod
+    def validate_leave_category(cls, value: str) -> str:
+        if value and value not in {"skilled", "unskilled"}:
+            raise ValueError("Choose Skilled or Unskilled.")
+        return value
 
     @field_validator("decision")
     @classmethod
@@ -680,6 +704,8 @@ def review_staff_account_request(request_id: int, data: AccountRequestReviewInpu
         full_name = data.full_name.strip()
         if len(full_name) < 2:
             raise HTTPException(status_code=422, detail="Enter the staff member's full name before approving.")
+        if data.leave_category not in {"skilled", "unskilled"}:
+            raise HTTPException(status_code=422, detail="Select whether this staff member is Skilled or Unskilled.")
         existing = connection.execute(
             f"SELECT id FROM portal_users WHERE email = {PLACEHOLDER}", [row["email"]]
         ).fetchone()
@@ -691,10 +717,10 @@ def review_staff_account_request(request_id: int, data: AccountRequestReviewInpu
         with transaction(connection):
             connection.execute(
                 f"""INSERT INTO portal_invitations
-                (email, full_name, staff_id, department, token_hash, expires_at, created_at)
-                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                (email, full_name, staff_id, department, token_hash, expires_at, created_at, leave_category)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
                 [row["email"], full_name, data.staff_id.strip(), data.department.strip(),
-                 token_hash, expires_at, reviewed_at],
+                 token_hash, expires_at, reviewed_at, data.leave_category],
             )
             connection.execute(
                 f"UPDATE portal_account_requests SET status = 'approved', reviewed_at = {PLACEHOLDER}, reviewed_by = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
