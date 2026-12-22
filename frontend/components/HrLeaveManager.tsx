@@ -5,7 +5,8 @@ type Req={id:number;staff_user_id:number;full_name:string;staff_id?:string;start
 const iso=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 export default function HrLeaveManager(){
  const [staff,setStaff]=useState<Staff[]>([]),[requests,setRequests]=useState<Req[]>([]),[error,setError]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState<number|null>(null);
- const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));\n const [customDays,setCustomDays]=useState<Record<number,string>>({});
+ const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
+ const [customDays,setCustomDays]=useState<Record<number,string>>({});
  const year=month.getFullYear();
  const load=useCallback(async()=>{const r=await fetch("/api/hr/leave?year="+year,{cache:"no-store"});if(r.status===401){window.location.replace("/hr/login");return;}const d=await r.json();if(!r.ok)throw new Error(d.detail||"Could not load leave data.");setStaff(d.staff||[]);setRequests(d.requests||[]);},[year]);
  useEffect(()=>{load().catch(e=>setError(e.message));},[load]);
