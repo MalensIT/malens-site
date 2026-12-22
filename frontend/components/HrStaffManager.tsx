@@ -10,7 +10,7 @@ type Invitation = {
 type AccountRequest = { id: number; email: string; status: "pending" | "approved" | "declined"; requested_at: string; reviewed_at?: string | null; };
 type StaffMember = {
   id: number; email: string; full_name: string; staff_id?: string | null;
-  department?: string | null; is_active: number | boolean; created_at: string;
+  department?: string | null; leave_category?: string; is_active: number | boolean; created_at: string;
   last_login_at?: string | null;
 };
 
@@ -23,6 +23,7 @@ export default function HrStaffManager() {
   const [email, setEmail] = useState("");
   const [staffId, setStaffId] = useState("");
   const [department, setDepartment] = useState("");
+  const [leaveCategory, setLeaveCategory] = useState("unskilled");
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [changingId, setChangingId] = useState<number | null>(null);
@@ -58,12 +59,12 @@ export default function HrStaffManager() {
     try {
       const response = await fetch("/api/hr/invitations", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ full_name: fullName, email, staff_id: staffId, department }),
+        body: JSON.stringify({ full_name: fullName, email, staff_id: staffId, department, leave_category: leaveCategory }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Could not send the invitation.");
       setNotice(`Invitation sent to ${result.email}.`);
-      setFullName(""); setEmail(""); setStaffId(""); setDepartment("");
+      setFullName(""); setEmail(""); setStaffId(""); setDepartment(""); setLeaveCategory("unskilled");
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "A connection error occurred.");
@@ -71,13 +72,20 @@ export default function HrStaffManager() {
   }
 
   async function reviewRequest(item: AccountRequest, decision: "approve" | "decline") {
-    let details = { full_name: "", staff_id: "", department: "" };
+    let details = { full_name: "", staff_id: "", department: "", leave_category: "" };
     if (decision === "approve") {
       const full_name = window.prompt(`Enter the full name for ${item.email}:`);
       if (!full_name || full_name.trim().length < 2) return;
       const staff_id = window.prompt("Staff ID (optional):") || "";
       const department = window.prompt("Department (optional):") || "";
-      details = { full_name: full_name.trim(), staff_id: staff_id.trim(), department: department.trim() };
+      const choice = window.prompt("Enter SKILLED (14 calendar days) or UNSKILLED (7 calendar days):");
+      if (!choice) return;
+      const leave_category = choice.trim().toLowerCase();
+      if (leave_category !== "skilled" && leave_category !== "unskilled") {
+        window.alert("Please enter SKILLED or UNSKILLED.");
+        return;
+      }
+      details = { full_name: full_name.trim(), staff_id: staff_id.trim(), department: department.trim(), leave_category };
     } else if (!window.confirm(`Decline the account request from ${item.email}?`)) return;
     setReviewingId(item.id); setError(""); setNotice("");
     try {
@@ -153,6 +161,11 @@ export default function HrStaffManager() {
               <div><label htmlFor="staff-number">Staff ID</label><input id="staff-number" value={staffId} onChange={(e) => setStaffId(e.target.value)} /></div>
               <div><label htmlFor="staff-department">Department</label><input id="staff-department" value={department} onChange={(e) => setDepartment(e.target.value)} /></div>
             </div>
+            <label htmlFor="staff-category">Staff category</label>
+            <select id="staff-category" value={leaveCategory} onChange={(e) => setLeaveCategory(e.target.value)} required>
+              <option value="skilled">Skilled — 14 calendar days</option>
+              <option value="unskilled">Unskilled — 7 calendar days</option>
+            </select>
             <button type="submit" disabled={sending}>{sending ? "Sending invitation…" : "Send invitation"}</button>
             <small>Invitations are sent from the Malens HR mailbox and expire after 48 hours.</small>
           </form>
@@ -207,8 +220,8 @@ export default function HrStaffManager() {
         .hr-invite-card,.hr-invites-card{background:white;border:1px solid #e2e8f0;border-radius:13px;padding:25px;box-shadow:0 10px 30px #173b6508}
         h2{font-size:16px;margin:0 0 20px}
         label{display:block;font-size:11px;font-weight:700;margin:14px 0 7px}
-        input{height:43px;width:100%;border:1px solid #d8e0eb;border-radius:7px;padding:0 11px;font:inherit;font-size:12px;outline:none}
-        input:focus{border-color:#315d88;box-shadow:0 0 0 3px #315d8815}
+        input,select{height:43px;width:100%;border:1px solid #d8e0eb;border-radius:7px;padding:0 11px;font:inherit;font-size:12px;outline:none;background:white;color:#18304d}
+        input:focus,select:focus{border-color:#315d88;box-shadow:0 0 0 3px #315d8815}
         .hr-invite-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         .hr-invite-card>button{height:45px;width:100%;border:0;border-radius:7px;background:#173b65;color:white;font-size:12px;font-weight:700;margin-top:20px;cursor:pointer}
         button:disabled{opacity:.6;cursor:wait}
