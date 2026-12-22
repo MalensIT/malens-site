@@ -701,8 +701,10 @@ def review_staff_account_request(request_id: int, data: AccountRequestReviewInpu
                 [reviewed_at, hr_user["id"], request_id],
             )
         base_url = os.getenv("PORTAL_BASE_URL", "").strip().rstrip("/")
-        if not base_url:
-            base_url = "https://malens-site.vercel.app"
+        # Preview invitations must point back to the same deployment that
+        # created the token; the production database/environment may differ.
+        if os.getenv("VERCEL_ENV", "").strip().lower() == "preview" or not base_url:
+            base_url = str(request.base_url).rstrip("/")
         invite_url = base_url + "/staff/activate?token=" + raw_token
         try:
             send_staff_invitation(row["email"], full_name, invite_url)
