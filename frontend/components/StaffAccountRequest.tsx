@@ -49,7 +49,7 @@ export default function StaffAccountRequest() {
         .request-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#f4f6fa,#eaf0f7);color:#18304d}
         .request-card{width:min(100%,480px);padding:44px;background:#fff;border:1px solid #e1e8f0;border-radius:18px;box-shadow:0 24px 70px #173b6518}
         .request-brand{display:flex;align-items:center;gap:12px;color:#173b65;text-decoration:none;letter-spacing:1.5px;margin-bottom:42px}.request-brand img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff}.request-brand strong{display:block;font-size:15px}.request-brand small{display:block;margin-top:3px;font-size:8px;letter-spacing:1px;color:#748398}
-        .request-brand span{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#173b65;color:#fff;font-size:21px;font-weight:800}
+        .request-brand span{display:block;width:auto;height:auto;border-radius:0;background:transparent;box-shadow:none;color:inherit;font-size:inherit;font-weight:inherit}
         .request-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#bf3d4a}
         h1{font-size:32px;letter-spacing:-.8px;margin:8px 0 12px;color:#173b65}
         .request-copy{font-size:13px;line-height:1.75;color:#68798e;margin:0 0 28px}
