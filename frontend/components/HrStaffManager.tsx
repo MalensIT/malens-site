@@ -23,7 +23,7 @@ export default function HrStaffManager() {
   const [email, setEmail] = useState("");
   const [staffId, setStaffId] = useState("");
   const [department, setDepartment] = useState("");
-  const [leaveCategory, setLeaveCategory] = useState("unskilled");
+  const [leaveCategory, setLeaveCategory] = useState("");
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [changingId, setChangingId] = useState<number | null>(null);
@@ -64,7 +64,7 @@ export default function HrStaffManager() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "Could not send the invitation.");
       setNotice(`Invitation sent to ${result.email}.`);
-      setFullName(""); setEmail(""); setStaffId(""); setDepartment(""); setLeaveCategory("unskilled");
+      setFullName(""); setEmail(""); setStaffId(""); setDepartment(""); setLeaveCategory("");
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "A connection error occurred.");
@@ -163,6 +163,7 @@ export default function HrStaffManager() {
             </div>
             <label htmlFor="staff-category">Staff category</label>
             <select id="staff-category" value={leaveCategory} onChange={(e) => setLeaveCategory(e.target.value)} required>
+              <option value="">Select staff category</option>
               <option value="skilled">Skilled — 14 calendar days</option>
               <option value="unskilled">Unskilled — 7 calendar days</option>
             </select>
