@@ -7,6 +7,7 @@ type Invitation = {
   department?: string | null; created_at: string; expires_at: number;
   used_at?: string | null; revoked_at?: string | null;
 };
+type AccountRequest = { id: number; email: string; status: "pending" | "approved" | "declined"; requested_at: string; reviewed_at?: string | null; };
 type StaffMember = {
   id: number; email: string; full_name: string; staff_id?: string | null;
   department?: string | null; is_active: number | boolean; created_at: string;
@@ -16,6 +17,8 @@ type StaffMember = {
 export default function HrStaffManager() {
   const [items, setItems] = useState<Invitation[]>([]);
   const [staff, setStaff] = useState<StaffMember[]>([]);
+  const [requests, setRequests] = useState<AccountRequest[]>([]);
+  const [reviewingId, setReviewingId] = useState<number | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [staffId, setStaffId] = useState("");
@@ -27,19 +30,22 @@ export default function HrStaffManager() {
   const [error, setError] = useState("");
 
   const loadData = useCallback(async () => {
-    const [invitesResponse, staffResponse] = await Promise.all([
+    const [invitesResponse, staffResponse, requestsResponse] = await Promise.all([
       fetch("/api/hr/invitations", { cache: "no-store" }),
       fetch("/api/hr/staff", { cache: "no-store" }),
+      fetch("/api/hr/account-requests", { cache: "no-store" }),
     ]);
-    if (invitesResponse.status === 401 || staffResponse.status === 401) {
+    if (invitesResponse.status === 401 || staffResponse.status === 401 || requestsResponse.status === 401) {
       window.location.replace("/hr/login");
       return;
     }
-    const [invites, members] = await Promise.all([invitesResponse.json(), staffResponse.json()]);
+    const [invites, members, requested] = await Promise.all([invitesResponse.json(), staffResponse.json(), requestsResponse.json()]);
     if (!invitesResponse.ok) throw new Error(invites.detail || "Could not load invitations.");
     if (!staffResponse.ok) throw new Error(members.detail || "Could not load staff accounts.");
+    if (!requestsResponse.ok) throw new Error(requested.detail || "Could not load account requests.");
     setItems(invites.items || []);
     setStaff(members.items || []);
+    setRequests(requested.items || []);
   }, []);
 
   useEffect(() => {
@@ -62,6 +68,30 @@ export default function HrStaffManager() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "A connection error occurred.");
     } finally { setSending(false); }
+  }
+
+  async function reviewRequest(item: AccountRequest, decision: "approve" | "decline") {
+    let details = { full_name: "", staff_id: "", department: "" };
+    if (decision === "approve") {
+      const full_name = window.prompt(`Enter the full name for ${item.email}:`);
+      if (!full_name || full_name.trim().length < 2) return;
+      const staff_id = window.prompt("Staff ID (optional):") || "";
+      const department = window.prompt("Department (optional):") || "";
+      details = { full_name: full_name.trim(), staff_id: staff_id.trim(), department: department.trim() };
+    } else if (!window.confirm(`Decline the account request from ${item.email}?`)) return;
+    setReviewingId(item.id); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/hr/account-requests/${item.id}/review`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision, ...details }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Could not review this request.");
+      setNotice(decision === "approve" ? `Approved. A secure setup email has been sent to ${item.email}.` : `Request from ${item.email} declined.`);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "A connection error occurred.");
+    } finally { setReviewingId(null); }
   }
 
   async function changeStatus(member: StaffMember) {
@@ -96,6 +126,22 @@ export default function HrStaffManager() {
         <p className="hr-staff-lead">Invite team members, track account activation and manage access to the private Malens Staff Portal.</p>
         {notice && <p className="hr-notice" role="status">{notice}</p>}
         {error && <p className="hr-error" role="alert">{error}</p>}
+        <section className="hr-invites-card account-requests-card">
+          <div className="hr-invites-heading"><h2>New account requests</h2><span>{requests.filter((item) => item.status === "pending").length} awaiting review</span></div>
+          {requests.filter((item) => item.status === "pending").length === 0 ? <p className="hr-muted">There are no account requests awaiting review.</p> : (
+            <div className="hr-invite-list">
+              {requests.filter((item) => item.status === "pending").map((item) => (
+                <article className="hr-invite-item" key={item.id}>
+                  <div><strong>{item.email}</strong><small>Requested {new Date(item.requested_at).toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</small></div>
+                  <div className="request-actions">
+                    <button className="approve-button" disabled={reviewingId === item.id} onClick={() => reviewRequest(item, "approve")}>{reviewingId === item.id ? "Processing…" : "Approve"}</button>
+                    <button className="status-button" disabled={reviewingId === item.id} onClick={() => reviewRequest(item, "decline")}>Decline</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
         <div className="hr-staff-grid">
           <form className="hr-invite-card" onSubmit={submit}>
             <h2>Invite a staff member</h2>
@@ -183,6 +229,10 @@ export default function HrStaffManager() {
         .hr-status.activated{background:#e8f6ef;color:#18734f}
         .hr-status.revoked,.hr-status.expired{background:#fcecee;color:#a23b46}
         .status-button{border:1px solid #d9e1eb;background:white;color:#36516f;border-radius:6px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}
+        .account-requests-card{margin:0 0 22px}
+        .request-actions{display:flex;gap:8px;align-items:center}
+        .approve-button{border:0;background:#173b65;color:#fff;border-radius:6px;padding:8px 11px;font-size:10px;font-weight:800;cursor:pointer}
+        .approve-button:disabled,.status-button:disabled{opacity:.55;cursor:wait}
         .history-card{margin-top:22px}
         @media(max-width:820px){.hr-staff-grid{grid-template-columns:1fr}.hr-staff-content{padding:36px 18px}}
       `}</style>

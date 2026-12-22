@@ -128,6 +128,10 @@ def initialize_staff_portal() -> None:
             id BIGSERIAL PRIMARY KEY, actor_user_id BIGINT, action TEXT NOT NULL,
             target_user_id BIGINT, details TEXT NOT NULL, created_at TEXT NOT NULL
         )""",
+        """CREATE TABLE IF NOT EXISTS portal_account_requests (
+            id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+            requested_at TEXT NOT NULL, reviewed_at TEXT, reviewed_by BIGINT
+        )""",
     ]
     if not USE_POSTGRES:
         statements[4] = """CREATE TABLE IF NOT EXISTS portal_invitations (
@@ -139,6 +143,10 @@ def initialize_staff_portal() -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT, actor_user_id INTEGER, action TEXT NOT NULL,
             target_user_id INTEGER, details TEXT NOT NULL, created_at TEXT NOT NULL
         )"""
+        statements.append("""CREATE TABLE IF NOT EXISTS portal_account_requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+            requested_at TEXT NOT NULL, reviewed_at TEXT, reviewed_by INTEGER
+        )""")
     with closing(connect()) as connection:
         with transaction(connection):
             for statement in statements:
@@ -579,6 +587,138 @@ def update_portal_staff_status(staff_user_id: int, data: StaffStatusInput, reque
                  staff_user_id, target["email"], timestamp],
             )
     return {"status": "updated", "is_active": data.is_active}
+
+
+class AccountRequestInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: str = Field(min_length=5, max_length=254)
+
+    @field_validator("email")
+    @classmethod
+    def validate_request_email(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", normalized):
+            raise ValueError("Enter a valid email address.")
+        return normalized
+
+
+class AccountRequestReviewInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision: str
+    full_name: str = Field(default="", max_length=120)
+    staff_id: str = Field(default="", max_length=40)
+    department: str = Field(default="", max_length=80)
+
+    @field_validator("decision")
+    @classmethod
+    def validate_decision(cls, value: str) -> str:
+        if value not in {"approve", "decline"}:
+            raise ValueError("Choose approve or decline.")
+        return value
+
+
+@router.post("/api/staff/account-requests", status_code=201)
+def submit_staff_account_request(data: AccountRequestInput, request: Request):
+    enforce_same_origin(request)
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc).isoformat()
+    with closing(connect()) as connection:
+        existing = connection.execute(
+            f"SELECT id FROM portal_users WHERE email = {PLACEHOLDER}", [data.email]
+        ).fetchone()
+        if existing:
+            raise HTTPException(status_code=409, detail="An account already exists for this email address.")
+        pending = connection.execute(
+            f"SELECT id FROM portal_account_requests WHERE email = {PLACEHOLDER} AND status = 'pending'",
+            [data.email],
+        ).fetchone()
+        if pending:
+            raise HTTPException(status_code=409, detail="A request for this email is already awaiting HR review.")
+        with transaction(connection):
+            connection.execute(
+                f"INSERT INTO portal_account_requests (email, status, requested_at) VALUES ({PLACEHOLDER}, 'pending', {PLACEHOLDER})",
+                [data.email, now],
+            )
+    return {"status": "request_submitted", "message": "Your request has been sent to Malens HR for review."}
+
+
+@router.get("/api/hr/account-requests")
+def list_staff_account_requests(request: Request, response: Response):
+    require_role(request, "hr")
+    response.headers["Cache-Control"] = "no-store"
+    with closing(connect()) as connection:
+        rows = connection.execute(
+            """SELECT id, email, status, requested_at, reviewed_at
+            FROM portal_account_requests ORDER BY CASE WHEN status = 'pending' THEN 0 ELSE 1 END, requested_at DESC
+            LIMIT 200"""
+        ).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
+@router.post("/api/hr/account-requests/{request_id}/review")
+def review_staff_account_request(request_id: int, data: AccountRequestReviewInput, request: Request):
+    enforce_same_origin(request)
+    hr_user = require_role(request, "hr")
+    from datetime import datetime, timezone
+    reviewed_at = datetime.now(timezone.utc).isoformat()
+    with closing(connect()) as connection:
+        row = connection.execute(
+            f"SELECT id, email, status FROM portal_account_requests WHERE id = {PLACEHOLDER}",
+            [request_id],
+        ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Account request not found.")
+        if row["status"] != "pending":
+            raise HTTPException(status_code=409, detail="This request has already been reviewed.")
+        if data.decision == "decline":
+            with transaction(connection):
+                connection.execute(
+                    f"UPDATE portal_account_requests SET status = 'declined', reviewed_at = {PLACEHOLDER}, reviewed_by = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                    [reviewed_at, hr_user["id"], request_id],
+                )
+            return {"status": "declined"}
+        full_name = data.full_name.strip()
+        if len(full_name) < 2:
+            raise HTTPException(status_code=422, detail="Enter the staff member's full name before approving.")
+        existing = connection.execute(
+            f"SELECT id FROM portal_users WHERE email = {PLACEHOLDER}", [row["email"]]
+        ).fetchone()
+        if existing:
+            raise HTTPException(status_code=409, detail="An account already exists for this email address.")
+        raw_token = secrets.token_urlsafe(36)
+        token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
+        expires_at = time.time() + 48 * 60 * 60
+        with transaction(connection):
+            connection.execute(
+                f"""INSERT INTO portal_invitations
+                (email, full_name, staff_id, department, token_hash, expires_at, created_at)
+                VALUES ({PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER}, {PLACEHOLDER})""",
+                [row["email"], full_name, data.staff_id.strip(), data.department.strip(),
+                 token_hash, expires_at, reviewed_at],
+            )
+            connection.execute(
+                f"UPDATE portal_account_requests SET status = 'approved', reviewed_at = {PLACEHOLDER}, reviewed_by = {PLACEHOLDER} WHERE id = {PLACEHOLDER}",
+                [reviewed_at, hr_user["id"], request_id],
+            )
+        base_url = os.getenv("PORTAL_BASE_URL", "").strip().rstrip("/")
+        # Preview invitations must point back to the same deployment that
+        # created the token; the production database/environment may differ.
+        if os.getenv("VERCEL_ENV", "").strip().lower() == "preview" or not base_url:
+            base_url = str(request.base_url).rstrip("/")
+        invite_url = base_url + "/staff/activate?token=" + raw_token
+        try:
+            send_staff_invitation(row["email"], full_name, invite_url)
+        except Exception:
+            with transaction(connection):
+                connection.execute(
+                    f"DELETE FROM portal_invitations WHERE token_hash = {PLACEHOLDER}", [token_hash]
+                )
+                connection.execute(
+                    f"UPDATE portal_account_requests SET status = 'pending', reviewed_at = NULL, reviewed_by = NULL WHERE id = {PLACEHOLDER}",
+                    [request_id],
+                )
+            raise HTTPException(status_code=503, detail="Approval was not completed because the setup email could not be sent. Please try again.")
+    return {"status": "approved", "email": row["email"]}
 
 
 

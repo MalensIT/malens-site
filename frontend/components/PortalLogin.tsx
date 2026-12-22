@@ -73,6 +73,7 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
           {error && <p className="portal-error" role="alert">{error}</p>}
           <button type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in securely"}</button>
         </form>
+        {!isHr && <p className="portal-request-link"><a href="/staff/request-account">Need an account? Request access here.</a></p>}
         <p className="portal-help">
           {isHr ? "For account access assistance, contact the system administrator." : "Staff accounts are created by HR. Contact HR if you have not received an invitation."}
         </p>
@@ -106,7 +107,7 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         .portal-form button{height:49px;border:0;border-radius:8px;background:#29276C;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
         .portal-form button:disabled{opacity:.65;cursor:wait}
         .portal-error{color:#b42332;font-size:12px;margin:5px 0}
-        .portal-help{font-size:11px;line-height:1.6;color:#7b8798;margin-top:24px}
+        .portal-help{font-size:11px;line-height:1.6;color:#7b8798;margin-top:24px}\n        .portal-request-link{font-size:12px;margin:18px 0 0}.portal-request-link a{color:#173b65;font-weight:800;text-decoration:none}.portal-request-link a:hover{text-decoration:underline}
         .portal-security{border-top:1px solid #e0e6ee;padding-top:20px;margin-top:38px;color:#69798e;font-size:11px}
         .portal-security span{color:#25866b;font-size:9px;margin-right:7px}
         .portal-side-panel{position:relative;display:flex;align-items:flex-end;min-height:100vh;padding:72px;background:linear-gradient(135deg,#0b2340 0%,#173f69 60%,#1d4d76 100%);overflow:hidden}
