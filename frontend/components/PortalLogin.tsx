@@ -47,7 +47,7 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
     <main className="portal-shell">
       <section className="portal-login-card">
         <a className="portal-brand" href="/" aria-label="Malens Diagnostics home">
-          <span className="portal-brand-mark">M</span>
+          <img className="portal-logo" src="/images/logo.png" alt="Malens Diagnostic and Healthcare Services" />
           <span><strong>MALENS</strong><small>DIAGNOSTIC & HEALTHCARE SERVICES</small></span>
         </a>
         <div className="portal-eyebrow">{isHr ? "ADMINISTRATOR ACCESS" : "TEAM MEMBER ACCESS"}</div>
@@ -87,24 +87,24 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         </div>
       </aside>
       <style jsx>{`
-        .portal-shell{min-height:100vh;display:grid;grid-template-columns:minmax(360px, .9fr) 1.1fr;background:#f5f6fb;color:#1c1b3a}
-        .portal-login-card{width:min(100%,490px);margin:auto;padding:64px 56px}
-        .portal-brand{display:flex;align-items:center;gap:12px;color:#29276C;text-decoration:none;margin-bottom:68px}
-        .portal-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#29276C;color:white;font-size:25px;font-weight:800}
+        .portal-shell{min-height:100vh;display:grid;grid-template-columns:minmax(360px, .92fr) 1.08fr;background:#f5f6fb;color:#172b45}
+        .portal-login-card{width:min(100%,490px);margin:auto;padding:58px 56px}
+        .portal-brand{display:flex;align-items:center;gap:12px;color:#173b65;text-decoration:none;margin-bottom:56px}
+        .portal-logo{display:block;width:62px;height:62px;object-fit:contain;flex:0 0 auto;background:#fff;border-radius:12px;padding:3px;box-shadow:0 5px 16px #102b4a12}
         .portal-brand strong{display:block;letter-spacing:2px;font-size:17px}
-        .portal-brand small{display:block;font-size:8px;letter-spacing:1.15px;margin-top:3px;color:#5d5c7a}
+        .portal-brand small{display:block;font-size:8px;letter-spacing:1.15px;margin-top:3px;color:#64758a}
         .portal-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#C92A32;margin-bottom:12px}
-        h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;color:#29276C}
-        .portal-intro{font-size:14px;line-height:1.7;color:#5d5c7a;margin:0 0 32px}
+        h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;color:#173b65}
+        .portal-intro{font-size:14px;line-height:1.7;color:#64758a;margin:0 0 32px}
         .portal-form{display:grid;gap:10px}
-        .portal-form label{font-size:12px;font-weight:700;color:#29276C;margin-top:8px}
-        .portal-form input{width:100%;height:48px;border:1px solid #d8e0eb;border-radius:8px;background:white;padding:0 14px;font:inherit;color:#1c1b3a;outline:none}
-        .portal-form input:focus{border-color:#29276C;box-shadow:0 0 0 3px #29276C18}
+        .portal-form label{font-size:12px;font-weight:700;color:#173b65;margin-top:8px}
+        .portal-form input{width:100%;height:48px;border:1px solid #d8e0eb;border-radius:10px;background:white;padding:0 14px;font:inherit;color:#172b45;outline:none}
+        .portal-form input:focus{border-color:#173b65;box-shadow:0 0 0 3px #173b6518}
         .portal-password-wrap{position:relative}
         .portal-password-wrap input{padding-right:72px}
-        .portal-form .portal-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:auto;margin:0;padding:6px 4px;background:transparent;color:#29276C;font-size:12px;font-weight:700;border:0;cursor:pointer}
+        .portal-form .portal-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:auto;margin:0;padding:6px 4px;background:transparent;color:#173b65;font-size:12px;font-weight:700;border:0;cursor:pointer}
         .portal-form .portal-password-toggle:hover{text-decoration:underline}
-        .portal-form button{height:49px;border:0;border-radius:8px;background:#29276C;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
+        .portal-form button{height:49px;border:0;border-radius:8px;background:#173b65;color:white;font-weight:700;font-size:13px;margin-top:15px;cursor:pointer}
         .portal-form button:disabled{opacity:.65;cursor:wait}
         .portal-error{color:#b42332;font-size:12px;margin:5px 0}
         .portal-help{font-size:11px;line-height:1.6;color:#7b8798;margin-top:24px}\n        .portal-request-link{font-size:12px;margin:18px 0 0}.portal-request-link a{color:#173b65;font-weight:800;text-decoration:none}.portal-request-link a:hover{text-decoration:underline}
