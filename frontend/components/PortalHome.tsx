@@ -11,7 +11,8 @@ type PortalUser = { id: number; email: string; full_name: string; role: Role; st
 export default function PortalHome({ role }: { role: Role }) {
   const [user, setUser] = useState<PortalUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");\n  const [pendingLeaveCount, setPendingLeaveCount] = useState(0);
+  const [error, setError] = useState("");
+  const [pendingLeaveCount, setPendingLeaveCount] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -39,7 +40,9 @@ export default function PortalHome({ role }: { role: Role }) {
   }, [role]);
 
   useEffect(() => {
-    if (role !== "hr") return;\n    fetch("/api/hr/leave", { cache: "no-store" }).then(async response => { if (response.ok) { const data = await response.json(); setPendingLeaveCount(Number(data.pending_count || 0)); } }).catch(() => {});\n  }, [role]);
+    if (role !== "hr") return;
+    fetch("/api/hr/leave", { cache: "no-store" }).then(async response => { if (response.ok) { const data = await response.json(); setPendingLeaveCount(Number(data.pending_count || 0)); } }).catch(() => {});
+  }, [role]);
 
   async function signOut() {
     await fetch(`/api/${role}/logout`, { method: "POST", credentials: "same-origin" });
