@@ -53,7 +53,7 @@ export default function PortalHome({ role }: { role: Role }) {
   return (
     <main className="portal-home">
       <header className="portal-home-header">
-        <a href="/" className="portal-home-brand"><span>M</span><strong>MALENS</strong></a>
+        <a href="/" className="portal-home-brand" aria-label="Malens Diagnostics home"><img src="/images/logo.png" alt="Malens logo" /><span><strong>MALENS</strong><small>DIAGNOSTIC & HEALTHCARE SERVICES</small></span></a>
         <button onClick={signOut}>Sign out</button>
       </header>
       <section className="portal-home-content">
@@ -78,13 +78,13 @@ export default function PortalHome({ role }: { role: Role }) {
       </section>
       <style jsx>{`
         .portal-home{min-height:100vh;background:#f4f6fa;color:#152b47}
-        .portal-home-header{height:76px;padding:0 clamp(22px,6vw,88px);background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between}
-        .portal-home-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#173b65;letter-spacing:2px}
-        .portal-home-brand span{display:grid;place-items:center;width:36px;height:36px;background:#173b65;color:#fff;border-radius:9px;font-size:20px;font-weight:800}
-        .portal-home-header button{border:1px solid #d5deea;background:white;color:#29415e;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer}
-        .portal-home-content{max-width:850px;margin:0 auto;padding:76px 24px}
+        .portal-home-header{min-height:78px;padding:10px clamp(22px,6vw,88px);background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between}
+        .portal-home-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:#173b65;letter-spacing:1.5px}.portal-home-brand img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff}.portal-home-brand strong{display:block;font-size:14px}.portal-home-brand small{display:block;margin-top:3px;font-size:8px;letter-spacing:1px;color:#748398}
+        
+        .portal-home-header button{border:1px solid #d5deea;background:white;color:#29415e;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
+        .portal-home-content{max-width:1040px;margin:0 auto;padding:64px 28px}
         .portal-home-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#bf3e4a}
-        h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.5px;margin:10px 0}
+        h1{font-size:clamp(34px,5vw,46px);letter-spacing:-1.5px;margin:10px 0}
         .portal-home-description{color:#65758a;line-height:1.7;max-width:650px}
         .portal-home-panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:28px;margin-top:36px;box-shadow:0 12px 35px #152b4709}
         .portal-home-panel h2{font-size:17px;margin:0 0 18px}
