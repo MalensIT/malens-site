@@ -38,7 +38,10 @@ export default function PortalHome({ role }: { role: Role }) {
     return () => { active = false; };
   }, [role]);
 
-  useEffect(() => {\n    if (role !== "hr") return;\n    fetch("/api/hr/leave", { cache: "no-store" }).then(async response => { if (response.ok) { const data = await response.json(); setPendingLeaveCount(Number(data.pending_count || 0)); } }).catch(() => {});\n  }, [role]);\n\n  async function signOut() {
+  useEffect(() => {
+    if (role !== "hr") return;\n    fetch("/api/hr/leave", { cache: "no-store" }).then(async response => { if (response.ok) { const data = await response.json(); setPendingLeaveCount(Number(data.pending_count || 0)); } }).catch(() => {});\n  }, [role]);
+
+  async function signOut() {
     await fetch(`/api/${role}/logout`, { method: "POST", credentials: "same-origin" });
     window.location.replace(`/${role}/login`);
   }
