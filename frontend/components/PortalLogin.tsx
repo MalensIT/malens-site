@@ -93,6 +93,7 @@ export default function PortalLogin({ role }: { role: PortalRole }) {
         .portal-logo{display:block;width:62px;height:62px;object-fit:contain;flex:0 0 auto;background:#fff;border-radius:12px;padding:3px;box-shadow:0 5px 16px #102b4a12}
         .portal-brand strong{display:block;letter-spacing:2px;font-size:17px}
         .portal-brand small{display:block;font-size:8px;letter-spacing:1.15px;margin-top:3px;color:#64758a}
+        .portal-brand > span{display:block;width:auto;height:auto;border-radius:0;background:transparent;box-shadow:none;color:inherit}
         .portal-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#C92A32;margin-bottom:12px}
         h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;color:#173b65}
         .portal-intro{font-size:14px;line-height:1.7;color:#64758a;margin:0 0 32px}

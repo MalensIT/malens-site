@@ -659,7 +659,7 @@ html body .portal-home .portal-home-header.portal-home-header,html body .hr-atte
   height:78px;padding-inline:clamp(20px,6vw,92px);background:rgba(255,255,255,.94);border-bottom:1px solid #e8eaf2;box-shadow:0 5px 22px #1b245008;
 }
 html body .portal-home .portal-home-brand.portal-home-brand{gap:12px;color:#29276c;letter-spacing:2.2px}
-html body .portal-home .portal-home-brand span{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#29276c,#45428d);box-shadow:0 8px 18px #29276c22}
+html body .portal-home .portal-home-brand span{display:block;width:auto;height:auto;border-radius:0;background:transparent;box-shadow:none}
 html body .portal-home .portal-home-header button{border:1px solid #dfe3ed;border-radius:10px;padding:11px 17px;color:#34345f;background:#fff;transition:background .2s,border-color .2s}
 html body .portal-home .portal-home-header button:hover{background:#f5f5fb;border-color:#c8c9df}
 html body .portal-home .portal-home-content{max-width:1120px;padding:clamp(38px,5vw,70px) 24px}
