@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import StaffAttendancePanel from "@/components/StaffAttendancePanel";
 import StaffMessagesPanel from "@/components/StaffMessagesPanel";
+import StaffLeavePanel from "@/components/StaffLeavePanel";
 
 type Role = "staff" | "hr";
 type PortalUser = { id: number; email: string; full_name: string; role: Role; staff_id?: string | null; department?: string | null };
@@ -59,12 +60,12 @@ export default function PortalHome({ role }: { role: Role }) {
                 ? "Your HR workspace for staff access and workforce attendance."
                 : "Your private staff workspace for daily attendance and HR communication."}
             </p>
-            {isHr && <div className="portal-home-links"><a className="portal-home-action" href="/hr/staff">Manage staff and send invitations →</a><a className="portal-home-action secondary" href="/hr/attendance">View attendance →</a><a className="portal-home-action secondary" href="/hr/messages">Staff messages →</a></div>}
+            {isHr && <div className="portal-home-links"><a className="portal-home-action" href="/hr/staff">Manage staff and send invitations →</a><a className="portal-home-action secondary" href="/hr/attendance">View attendance →</a><a className="portal-home-action secondary" href="/hr/messages">Staff messages →</a><a className="portal-home-action secondary" href="/hr/leave">Manage annual leave →</a></div>}
             {isHr ? <div className="portal-home-panel">
               <h2>HR workspace</h2>
               <ul><li>Invite and manage staff accounts</li><li>Review attendance by branch and employee</li><li>Identify missing clock-outs</li><li>Export attendance records for Excel</li><li>Read and reply to private staff messages</li></ul>
               {user?.email && <p className="portal-home-account">Signed in as {user.email}</p>}
-            </div> : <><StaffAttendancePanel /><StaffMessagesPanel /></>}
+            </div> : <><StaffAttendancePanel /><StaffLeavePanel /><StaffMessagesPanel /></>}
             {isHr && <p className="portal-home-account">Signed in as {user?.email}</p>}
           </>
         )}
